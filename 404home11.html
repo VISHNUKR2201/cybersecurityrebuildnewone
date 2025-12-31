@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | CyberShield</title>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cyber Grid Background */
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        /* Scan Line Animation */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00ff88, transparent);
+            animation: scan 3s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            z-index: 2;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Binary Particles */
+        .binary-particle {
+            position: absolute;
+            color: rgba(0, 255, 136, 0.2);
+            font-family: monospace;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatBinary 15s linear infinite;
+        }
+
+        @keyframes floatBinary {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 404 Content Container */
+        .error-container {
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            z-index: 10;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 404 Number */
+        .error-code {
+            font-size: 12rem;
+            color: #00ff88;
+            font-weight: 900;
+            text-shadow: 
+                0 0 10px #00ff88,
+                0 0 20px #00ff88,
+                0 0 40px #00ff88,
+                0 0 80px #00ff88;
+            line-height: 1;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .error-code::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0, 255, 136, 0.1) 70%);
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                opacity: 0.3;
+            }
+            to {
+                opacity: 0.7;
+            }
+        }
+
+        /* Error Title */
+        .error-title {
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .error-title span {
+            color: #00ff88;
+            font-weight: 700;
+        }
+
+        /* Error Message */
+        .error-message {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            padding: 0 1rem;
+        }
+
+        .error-message strong {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        /* Hacker Icon */
+        .hacker-icon {
+            font-size: 7rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.5));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            background: rgba(26, 31, 58, 0.9);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 136, 0.4);
+            margin: 3rem auto;
+            max-width: 600px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .countdown-title {
+            color: #ffffff;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-unit {
+            background: linear-gradient(145deg, rgba(10, 14, 39, 0.9), rgba(26, 31, 58, 0.9));
+            padding: 1.2rem;
+            border-radius: 15px;
+            min-width: 90px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .time-unit:hover {
+            transform: translateY(-5px);
+            border-color: #00ff88;
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .time-value {
+            font-size: 3rem;
+            color: #00ff88;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .time-label {
+            color: #b0b0b0;
+            font-size: 1rem;
+            margin-top: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Redirect Message */
+        .redirect-message {
+            color: #b0b0b0;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        /* Navigation Buttons */
+        .navigation-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid;
+            background: transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Home Button */
+        .btn-home {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #0a0e27;
+            border-color: #00ff88;
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-home:hover {
+            background: linear-gradient(135deg, #00cc6a, #00ff88);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Back Button */
+        .btn-back {
+            color: #00ff88;
+            border-color: #00ff88;
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.1);
+        }
+
+        .btn-back:hover {
+            background: rgba(0, 255, 136, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Explore Button */
+        .btn-explore {
+            color: #2d8cff;
+            border-color: #2d8cff;
+            box-shadow: 0 5px 15px rgba(45, 140, 255, 0.1);
+        }
+
+        .btn-explore:hover {
+            background: rgba(45, 140, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45, 140, 255, 0.3);
+        }
+
+        /* Quick Links */
+        .quick-links {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quick-links-title {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quick-link {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .quick-link:hover {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            border-color: rgba(0, 255, 136, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .error-footer {
+            margin-top: 3rem;
+            color: #666;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 8rem;
+            }
+
+            .error-title {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+
+            .error-message {
+                font-size: 1.1rem;
+            }
+
+            .hacker-icon {
+                font-size: 5rem;
+            }
+
+            .timer {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .time-unit {
+                min-width: 80px;
+                padding: 1rem;
+            }
+
+            .time-value {
+                font-size: 2.5rem;
+            }
+
+            .navigation-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .countdown {
+                padding: 2rem;
+                margin: 2rem auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 6rem;
+            }
+
+            .error-title {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+
+            .error-message {
+                font-size: 1rem;
+                padding: 0;
+            }
+
+            .time-unit {
+                min-width: 70px;
+                padding: 0.8rem;
+            }
+
+            .time-value {
+                font-size: 2.2rem;
+            }
+
+            .countdown {
+                padding: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+ </head>
+ <body>
+  <div class="scan-line"></div>
+  <div class="cyber-grid"></div>
+  
+  <div class="error-container">
+   <!-- Animated Hacker Icon -->
+   <div class="hacker-icon">
+    🔐
+   </div>
+   
+   <!-- 404 Error Code -->
+   <div class="error-code">
+    404
+   </div>
+   
+   <!-- Error Title -->
+   <h1 class="error-title">
+    <span>ACCESS DENIED</span> - PAGE NOT FOUND
+   </h1>
+   
+   <!-- Error Message -->
+   <p class="error-message">
+    Our security protocols have detected an unauthorized access attempt. The requested resource <strong>does not exist</strong> or has been <strong>encrypted for security</strong>. All activities have been logged and monitored.
+   </p>
+   
+   <!-- Countdown Timer -->
+   <div class="countdown">
+    <div class="countdown-title">
+     🔍 SYSTEM DIAGNOSIS COMPLETE
+    </div>
+    <div class="timer" id="timer">
+     <div class="time-unit">
+      <div class="time-value" id="seconds">
+       00
+      </div>
+      <div class="time-label">
+       Seconds
+      </div>
+     </div>
+    </div>
+    <p class="redirect-message">
+     Manual navigation required - auto-redirect disabled for security
+    </p>
+   </div>
+   
+   <!-- Main Navigation Buttons -->
+   <div class="navigation-buttons">
+    <a href="index.html" class="btn btn-home">
+     <i>🏠</i> RETURN TO HOMEPAGE
+    </a>
+    <a href="javascript:history.back()" class="btn btn-back">
+     <i>↩️</i> GO BACK TO SAFETY
+    </a>
+    <a href="#explore" class="btn btn-explore">
+     <i>🔍</i> EXPLORE SOLUTIONS
+    </a>
+   </div>
+   
+   <!-- Quick Links -->
+   <div class="quick-links">
+    <div class="quick-links-title">
+     🔗 Quick Navigation Links:
+    </div>
+    <div class="quick-links-grid">
+     <a href="index.html#services" class="quick-link">Our Services</a>
+     <a href="index.html#projects" class="quick-link">Projects</a>
+     <a href="index.html#team" class="quick-link">Our Team</a>
+     <a href="index.html#contact" class="quick-link">Contact Us</a>
+     <a href="services.html" class="quick-link">All Services</a>
+     <a href="about.html" class="quick-link">About Us</a>
+    </div>
+   </div>
+   
+   <!-- Footer -->
+   <div class="error-footer">
+    © 2023 CyberShield Security Systems | Incident ID: 404-NSEC-2023
+   </div>
+  </div>
+  
+  <script>
+        // Create binary particles background
+        function createBinaryParticles() {
+            const binaryChars = ['0', '1'];
+            const body = document.body;
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'binary-particle';
+                particle.textContent = binaryChars[Math.floor(Math.random() * binaryChars.length)];
+                particle.style.fontSize = Math.random() * 20 + 12 + 'px';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = Math.random() * 10 + 15 + 's';
+                
+                // Add glitch effect
+                if (Math.random() > 0.7) {
+                    particle.style.animation = `floatBinary ${Math.random() * 5 + 10}s linear infinite, glitch ${Math.random() * 2 + 1}s infinite`;
+                }
+                
+                body.appendChild(particle);
+            }
+        }
+
+        // Counter animation
+        function startCounter() {
+            let seconds = 0;
+            const counterElement = document.getElementById('seconds');
+            
+            setInterval(() => {
+                seconds++;
+                if (seconds > 99) seconds = 0;
+                counterElement.textContent = seconds.toString().padStart(2, '0');
+                
+                // Add subtle glow effect every 10 seconds
+                if (seconds % 10 === 0) {
+                    counterElement.style.textShadow = '0 0 20px rgba(0, 255, 136, 0.8)';
+                    setTimeout(() => {
+                        counterElement.style.textShadow = '0 0 10px rgba(0, 255, 136, 0.5)';
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        // Add interactive hover effects to 404
+        document.querySelector('.error-code').addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.05)';
+            this.style.textShadow = '0 0 30px rgba(0, 255, 136, 0.9)';
+        });
+
+        document.querySelector('.error-code').addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+            this.style.textShadow = '0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 40px #00ff88, 0 0 80px #00ff88';
+        });
+
+        // Explore button functionality
+        document.querySelector('.btn-explore').addEventListener('click', function(e) {
+            e.preventDefault();
+            const quickLinks = document.querySelector('.quick-links');
+            quickLinks.scrollIntoView({ behavior: 'smooth' });
+            
+            // Highlight quick links
+            const links = document.querySelectorAll('.quick-link');
+            links.forEach(link => {
+                link.style.animation = 'none';
+                setTimeout(() => {
+                    link.style.animation = 'pulse 0.5s ease';
+                }, 10);
+            });
+        });
+
+        // Initialize everything when page loads
+        window.addEventListener('load', () => {
+            createBinaryParticles();
+            startCounter();
+            
+            // Add keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    history.back();
+                } else if (e.key === 'h' || e.key === 'H') {
+                    window.location.href = 'index.html';
+                }
+            });
+            
+            // Add console message for fun
+            console.log('%c⚠️ SECURITY ALERT: 404 Page Accessed ⚠️', 'color: #00ff88; font-size: 16px; font-weight: bold;');
+            console.log('%cThis page is part of CyberShield Security Systems', 'color: #b0b0b0;');
+            console.log('%cAll activities are monitored and logged.', 'color: #ff4444;');
+        });
+
+        // Random glitch effect on timer
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                const timer = document.getElementById('seconds');
+                const original = timer.textContent;
+                timer.textContent = Math.random() > 0.5 ? '##' : '??';
+                timer.style.color = '#ff4444';
+                
+                setTimeout(() => {
+                    timer.textContent = original;
+                    timer.style.color = '#00ff88';
+                }, 200);
+            }
+        }, 3000);
+    </script>
+ </body>
+</html>

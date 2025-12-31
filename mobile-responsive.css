@@ -1,0 +1,728 @@
+/* Universal Mobile Responsive CSS for SecureBank Pro Website */
+/* This file fixes mobile view issues across all pages */
+
+/* Reset and Base Mobile Styles */
+@media screen and (max-width: 768px) {
+  /* Prevent horizontal scrolling and zoom issues */
+  html {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  
+  body {
+    overflow-x: hidden;
+    width: 100% !important;
+    min-width: 320px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Force mobile menu toggle to be visible */
+  .mobile-menu-toggle {
+    display: flex !important;
+  }
+  
+  /* Fix viewport and container issues */
+  * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* Container and Layout Fixes */
+  .services-container,
+  .contact-container,
+  .projects-container,
+  .about-container,
+  main > section,
+  main > div,
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Header and Navigation Mobile Fixes */
+  header {
+    width: 100% !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    border-bottom: none !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+  
+  nav {
+    padding: 0.75rem 1rem !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    position: relative !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+  
+  .logo {
+    font-size: 1.3rem !important;
+    flex-shrink: 0 !important;
+    order: 1 !important;
+    line-height: 1 !important;
+  }
+  
+  .logo img {
+    height: 32px !important;
+    width: auto !important;
+  }
+  
+  /* Mobile Menu Toggle - Beautiful Small Design */
+  .mobile-menu-toggle {
+    display: flex !important;
+    background: rgba(0, 255, 136, 0.1) !important;
+    border: 1px solid rgba(0, 255, 136, 0.3) !important;
+    color: #00ff88 !important;
+    font-size: 1.2rem !important;
+    padding: 0.4rem !important;
+    cursor: pointer !important;
+    border-radius: 6px !important;
+    transition: all 0.3s ease !important;
+    position: absolute !important;
+    right: 1rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 1001 !important;
+    width: 36px !important;
+    height: 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 8px rgba(0, 255, 136, 0.2) !important;
+  }
+  
+  .mobile-menu-toggle:hover {
+    background: rgba(0, 255, 136, 0.2) !important;
+    border-color: #00ff88 !important;
+    transform: translateY(-50%) scale(1.05) !important;
+    box-shadow: 0 8px 12px rgba(0, 255, 136, 0.3) !important;
+  }
+  
+  .mobile-menu-toggle.is-open {
+    background: rgba(0, 255, 136, 0.9) !important;
+    color: #0a0e27 !important;
+    border-color: #00ff88 !important;
+    transform: translateY(-50%) rotate(90deg) !important;
+  }
+  
+  /* Navigation Links Mobile - Fixed spacing and border alignment */
+  .nav-links {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% - 2px) !important;
+    left: -2px !important;
+    right: -2px !important;
+    width: calc(100% + 4px) !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    background: rgba(10, 14, 39, 0.98) !important;
+    border: 2px solid #00ff88 !important;
+    border-top: none !important;
+    border-radius: 0 0 12px 12px !important;
+    padding: 0.5rem 0 !important;
+    box-shadow: 0 8px 32px rgba(0, 255, 136, 0.3) !important;
+    z-index: 999 !important;
+    order: 4 !important;
+    animation: slideDown 0.3s ease !important;
+    max-height: calc(var(--vh, 1vh) * 100 - 60px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .nav-links.active {
+    display: flex !important;
+  }
+  
+  .nav-links li {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.1) !important;
+  }
+  
+  .nav-links li:last-child {
+    border-bottom: none !important;
+  }
+  
+  .nav-links a {
+    display: block !important;
+    padding: 0.6rem 0.9rem !important;
+    width: 100% !important;
+    color: #e0e0e0 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    font-size: 0.95rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  .nav-links a:hover {
+    background: rgba(0, 255, 136, 0.1) !important;
+    color: #00ff88 !important;
+    padding-left: 2rem !important;
+  }
+  
+  /* Dropdown Mobile Fixes */
+  .dropdown {
+    position: static !important;
+  }
+  
+  .dropdown-toggle {
+    justify-content: center !important;
+    padding: 0.6rem 0.8rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  .dropdown-menu,
+  .dropdown-content {
+    position: static !important;
+    background: rgba(0, 255, 136, 0.05) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    display: none !important;
+    padding: 0 !important;
+    margin-top: 0.25rem !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    transition: max-height 0.3s ease !important;
+  }
+  
+  .dropdown.active .dropdown-menu,
+  .dropdown.active .dropdown-content {
+    display: block !important;
+    max-height: 200px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  
+  .dropdown-menu a,
+  .dropdown-content a {
+    padding: 0.6rem 1.25rem !important;
+    border-bottom: 1px solid rgba(0,255,136,0.1) !important;
+    background: rgba(26, 31, 58, 0.8) !important;
+  }
+  
+  .dropdown-arrow {
+    transition: transform 0.3s ease !important;
+  }
+  
+  .dropdown.active .dropdown-arrow {
+    transform: rotate(180deg) !important;
+  }
+  
+  /* Auth Buttons Mobile - Reduced spacing */
+  .auth-buttons {
+    display: none !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.7rem 1rem !important;
+    border-top: 1px solid rgba(0, 255, 136, 0.2) !important;
+    margin-top: 0 !important;
+  }
+  
+  .nav-links.active .auth-buttons {
+    display: flex !important;
+  }
+  
+  .auth-buttons .btn {
+    padding: 0.6rem 1.2rem !important;
+    font-size: 0.9rem !important;
+    max-width: 200px !important;
+  }
+  
+  /* Hero Section Mobile */
+  .page-hero,
+  .hero {
+    height: 300px !important;
+    padding: 1rem !important;
+  }
+  
+  .page-hero-content,
+  .hero-content {
+    padding: 1rem !important;
+    text-align: center !important;
+  }
+  
+  .page-hero h1,
+  .hero h1 {
+    font-size: 2rem !important;
+    text-align: center !important;
+    margin-bottom: 1rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  .page-hero p,
+  .hero p {
+    font-size: 1rem !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+    max-width: 90% !important;
+  }
+  
+  /* Typography Mobile */
+  h1 {
+    font-size: 1.75rem !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  h2 {
+    font-size: 1.5rem !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  h3 {
+    font-size: 1.25rem !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  h4, h5, h6 {
+    font-size: 1.1rem !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  /* Section Titles */
+  .section-title,
+  .service-intro h2 {
+    font-size: 1.8rem !important;
+    text-align: center !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* Paragraph and Text Mobile */
+  p {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1rem !important;
+    text-align: left !important;
+  }
+  
+  .service-intro p,
+  .page-hero p,
+  .hero p,
+  .section-subtitle,
+  .cta-section p {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 90% !important;
+  }
+  
+  /* Button Mobile Styles */
+  .btn,
+  .submit-btn,
+  button {
+    display: block !important;
+    width: 100% !important;
+    max-width: 300px !important;
+    margin: 0.5rem auto !important;
+    padding: 0.8rem 1.2rem !important;
+    font-size: 0.95rem !important;
+    text-align: center !important;
+    border-radius: 25px !important;
+  }
+  
+  .cta-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  .cta-buttons .btn {
+    width: 100% !important;
+    max-width: 300px !important;
+  }
+  
+  /* Tags and Badges Mobile - Center alignment */
+  .project-tags,
+  .tag,
+  .badge,
+  .severity-badge,
+  .project-badge,
+  .featured-badge {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  
+  /* Grid and Card Mobile */
+  .main-services,
+  .services-grid,
+  .feature-grid,
+  .pricing-grid,
+  .industries-grid,
+  .process-steps {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+    justify-items: center !important;
+  }
+  
+  .service-card,
+  .feature-card,
+  .pricing-card,
+  .industry-card,
+  .process-step {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  
+  .service-card img {
+    height: 250px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+  
+  /* Service Detail Mobile */
+  .service-detail {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    text-align: center !important;
+  }
+  
+  .service-detail.reverse {
+    direction: ltr !important;
+  }
+  
+  .service-detail-image {
+    height: 300px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+  
+  .service-detail-content {
+    text-align: center !important;
+  }
+  
+  .service-detail-content h3 {
+    text-align: center !important;
+  }
+  
+  .service-detail-content p {
+    text-align: center !important;
+  }
+  
+  /* Lists Mobile */
+  .service-features,
+  .service-benefits,
+  .pricing-features {
+    text-align: left !important;
+    max-width: 90% !important;
+    margin: 0 auto !important;
+  }
+  
+  /* Form Mobile */
+  .contact-form,
+  form {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1rem !important;
+  }
+  
+  .form-group {
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  input,
+  textarea,
+  select {
+    width: 100% !important;
+    padding: 0.8rem !important;
+    font-size: 1rem !important;
+    border-radius: 8px !important;
+  }
+  
+  /* Footer Mobile */
+  footer {
+    width: 100% !important;
+    margin-top: 2rem !important;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    padding: 2rem 1rem !important;
+  }
+  
+  .footer-section {
+    text-align: center !important;
+  }
+  
+  .footer-section h3 {
+    text-align: center !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .footer-section p,
+  .footer-section a {
+    text-align: center !important;
+    display: block !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .footer-logo {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  
+  .social-media {
+    justify-content: center !important;
+    display: flex !important;
+    gap: 1rem !important;
+    margin-top: 1rem !important;
+  }
+  
+  /* Map Mobile */
+  .map-container {
+    width: 100% !important;
+    height: 250px !important;
+    margin: 1rem 0 !important;
+  }
+  
+  .map-container iframe {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  /* Pricing Mobile */
+  .pricing-card .price {
+    font-size: 2.5rem !important;
+  }
+  
+  .pricing-badge {
+    position: static !important;
+    display: inline-block !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* CTA Section Mobile */
+  .cta-section {
+    padding: 2rem 1rem !important;
+    text-align: center !important;
+  }
+  
+  .cta-section h2 {
+    font-size: 1.8rem !important;
+    text-align: center !important;
+  }
+  
+  /* Process Steps Mobile */
+  .process-step::before {
+    position: static !important;
+    display: inline-block !important;
+    margin-bottom: 1rem !important;
+    transform: none !important;
+  }
+  
+  /* Image Responsive */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  
+  /* Table Mobile */
+  table {
+    width: 100% !important;
+    overflow-x: auto !important;
+    display: block !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Extra Small Mobile Devices */
+@media screen and (max-width: 480px) {
+  .services-container,
+  .contact-container,
+  .projects-container,
+  .about-container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  
+  h1 {
+    font-size: 1.6rem !important;
+  }
+  
+  h2 {
+    font-size: 1.4rem !important;
+  }
+  
+  h3 {
+    font-size: 1.2rem !important;
+  }
+  
+  .btn {
+    width: 100% !important;
+    max-width: 280px !important;
+    padding: 0.8rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+  
+  .page-hero h1,
+  .hero h1 {
+    font-size: 1.5rem !important;
+  }
+  
+  .service-content h3 {
+    font-size: 1.3rem !important;
+  }
+  
+  .pricing-card .price {
+    font-size: 2.2rem !important;
+  }
+  
+  nav {
+    padding: 0.75rem !important;
+  }
+  
+  .logo {
+    font-size: 1.2rem !important;
+  }
+  
+  .logo img {
+    height: 30px !important;
+  }
+}
+
+/* Landscape Mobile Orientation */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .page-hero,
+  .hero {
+    height: 250px !important;
+  }
+  
+  .page-hero h1,
+  .hero h1 {
+    font-size: 1.8rem !important;
+  }
+}
+
+/* Fix for specific mobile zoom issues */
+@media screen and (max-width: 768px) {
+  /* Prevent text inflation on mobile */
+  html {
+    -webkit-text-size-adjust: none !important;
+    -moz-text-size-adjust: none !important;
+    -ms-text-size-adjust: none !important;
+    text-size-adjust: none !important;
+  }
+  
+  /* Ensure proper touch targets */
+  a, button, input, textarea, select {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  
+  /* Fix for iOS Safari zoom */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Additional Mobile Menu Fixes */
+@media screen and (max-width: 768px) {
+  /* Ensure mobile menu toggle is always visible */
+  nav .mobile-menu-toggle {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  /* Hide desktop navigation elements on mobile */
+  @media screen and (min-width: 769px) {
+    .mobile-menu-toggle {
+      display: none !important;
+    }
+  }
+  
+  /* Ensure proper nav structure on mobile */
+  nav {
+    position: relative !important;
+  }
+  
+  nav .logo {
+    flex: 0 0 auto !important;
+  }
+  
+  nav .mobile-menu-toggle {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+  }
+  
+  /* Mobile menu overlay */
+  .nav-links.active {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: rgba(10, 14, 39, 0.98) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+}
+
+/* Desktop - Hide mobile menu toggle */
+@media screen and (min-width: 769px) {
+  .mobile-menu-toggle {
+    display: none !important;
+  }
+  
+  .nav-links {
+    display: flex !important;
+    position: static !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    flex-direction: row !important;
+    padding: 0 !important;
+  }
+}

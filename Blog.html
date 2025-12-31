@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Blog - SecureBank Pro</title>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100%;
+            width: 100%;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            border-bottom: 2px solid #00ff88;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+            width: 100%;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.5));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+
+        .nav-links a.active {
+            color: #00ff88;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.7rem;
+            margin-left: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(26, 31, 58, 0.95);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+            padding: 0.5rem 0;
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            padding-left: 2rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            font-size: 1.5rem;
+            padding: 0.5rem 0.8rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+            background: #00ff88;
+            color: #0a0e27;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid #00ff88;
+            background: transparent;
+            color: #00ff88;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #00ff88;
+            color: #0a0e27;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            position: relative;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .page-hero-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3);
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .page-hero h1 {
+            font-size: 4rem;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-hero p {
+            font-size: 1.4rem;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Blog Container */
+        .blog-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Featured Article */
+        .featured-article {
+            background: rgba(26, 31, 58, 0.6);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 2px solid #00ff88;
+            margin-bottom: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .featured-article:hover {
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .featured-article:hover .featured-image {
+            transform: scale(1.05);
+        }
+
+        .featured-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: #00ff88;
+            color: #0a0e27;
+            padding: 0.6rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        .featured-content h2 {
+            font-size: 2.8rem;
+            color: #00ff88;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 2rem;
+            color: #b0b0b0;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .featured-content p {
+            color: #b0b0b0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .read-more {
+            padding: 0.8rem 2rem;
+            background: #00ff88;
+            color: #0a0e27;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: fit-content;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .read-more:hover {
+            background: transparent;
+            color: #00ff88;
+            border: 2px solid #00ff88;
+        }
+
+        /* Category Filter */
+        .category-filter {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            background: rgba(26, 31, 58, 0.6);
+            color: #e0e0e0;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #00ff88;
+            color: #0a0e27;
+            border-color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .blog-card {
+            background: rgba(26, 31, 58, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff88;
+            box-shadow: 0 15px 50px rgba(0, 255, 136, 0.4);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .blog-card:hover .blog-image {
+            transform: scale(1.1);
+        }
+
+        .blog-content {
+            padding: 2rem;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.15);
+            color: #00ff88;
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .blog-content h3 {
+            color: #e0e0e0;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .blog-excerpt {
+            color: #b0b0b0;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #00ff88;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .blog-date {
+            color: #b0b0b0;
+            font-size: 0.85rem;
+        }
+
+        .read-time {
+            color: #00ff88;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 217, 255, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            padding: 3rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .newsletter-section h2 {
+            font-size: 2.5rem;
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-section p {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 1rem 1.5rem;
+            background: rgba(26, 31, 58, 0.8);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 25px;
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2.5rem;
+            background: #00ff88;
+            color: #0a0e27;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: transparent;
+            color: #00ff88;
+            border: 2px solid #00ff88;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            border-radius: 10px;
+            color: #00ff88;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 2px solid #00ff88;
+            margin-top: 4rem;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.4));
+        }
+
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #00ff88;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            color: #b0b0b0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .featured-article {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .logo img {
+                height: 35px;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 1rem;
+                background: rgba(26, 31, 58, 0.95);
+                border-radius: 12px;
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            }
+
+            /* Mobile Dropdown Styles */
+            .dropdown {
+                position: static;
+            }
+            
+            .dropdown-toggle {
+                justify-content: center;
+                padding: 1rem 0;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                background: rgba(0, 255, 136, 0.05);
+                border: none;
+                border-radius: 0;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                display: none;
+                padding: 0;
+                margin-top: 0.5rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            
+            .dropdown.active .dropdown-menu {
+                display: block;
+                max-height: 200px;
+            }
+            
+            .dropdown-menu a {
+                padding: 0.6rem 2rem;
+                border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+                background: rgba(26, 31, 58, 0.8);
+            }
+            
+            .dropdown-menu a:hover {
+                padding-left: 2.5rem;
+            }
+            
+            .dropdown-arrow {
+                transition: transform 0.3s ease;
+            }
+            
+            .dropdown.active .dropdown-arrow {
+                transform: rotate(180deg);
+            }
+
+            .page-hero {
+                height: 350px;
+            }
+
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+
+            .featured-content {
+                padding: 2rem;
+            }
+
+            .featured-content h2 {
+                font-size: 2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                min-width: 100%;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <style>
+    @media (max-width: 768px) {
+      .auth-buttons { display: flex; width: 100%; justify-content: center; margin-top: 1rem; }
+      .footer-section { text-align: center; }
+      .footer-logo { justify-content: center; }
+    }
+  </style>
+  <style>
+    .logo{display:flex;align-items:center;gap:.8rem;font-size:1.8rem;font-weight:bold;color:#00ff88;text-shadow:0 0 10px rgba(0,255,136,.5);}
+    .logo img{height:45px;width:auto;filter:drop-shadow(0 0 10px rgba(0,255,136,.5));}
+    .nav-links{display:flex;list-style:none;gap:2rem;align-items:center;}
+    .nav-links a{color:#e0e0e0;text-decoration:none;font-weight:500;transition:all .3s ease;position:relative;}
+    .nav-links a:hover{color:#00ff88;}
+    .map-container{width:100%;height:300px;border-radius:12px;overflow:hidden;border:2px solid rgba(0,255,136,.3);} 
+    .map-container iframe{width:100%;height:100%;border:none;}
+  </style>
+  <style>
+    @media (max-width: 768px) {
+      .page-hero h1, .page-hero p, .section-title, h2, h3 { text-align: center; }
+      .btn { display: inline-block; margin: 0.5rem auto; }
+      
+      /* Comprehensive Mobile Centering */
+      body { overflow-x: hidden; }
+      
+      .blog-container,
+      main > section,
+      main > div {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      /* Center all headings */
+      h1, h2, h3, h4, h5, h6 {
+        text-align: center !important;
+      }
+      
+      /* Center all paragraphs */
+      .page-hero p,
+      .blog-card p,
+      .blog-excerpt {
+        text-align: center !important;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      /* Center buttons */
+      .btn,
+      .filter-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .filter-buttons {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      
+      /* Center cards and grids */
+      .blog-grid {
+        justify-items: center;
+      }
+      
+      .blog-card {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 100%;
+      }
+      
+      .blog-content {
+        text-align: center;
+      }
+      
+      .blog-meta {
+        justify-content: center;
+      }
+      
+      /* Center footer content */
+      .footer-section p,
+      .footer-section a {
+        text-align: center;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .blog-container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+      
+      h1 { font-size: 1.75rem !important; }
+      h2 { font-size: 1.5rem !important; }
+      h3 { font-size: 1.25rem !important; }
+      
+      .btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 0.8rem 1.2rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+  <style>
+    @media (max-width: 768px) { .social-media { justify-content: center; } }
+  </style>
+  <!-- Mobile Responsive CSS -->
+  <link rel="stylesheet" href="mobile-responsive.css">
+ </head>
+ <body>
+  <header>
+   <nav>
+    <a href="index.html" class="logo">
+     <img src="images/logo.webp" alt="SecureBank Pro Logo" onerror="this.style.display='none'">
+    </a>
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+     <li class="dropdown">
+      <a href="index.html" class="dropdown-toggle">
+       Home <span class="dropdown-arrow">▼</span>
+      </a>
+      <div class="dropdown-menu">
+      
+       <a href="home2.html">Homepage 2</a>
+      </div>
+     </li>
+     <li><a href="about.html">About</a></li>
+     <li><a href="Services.html">Services</a></li>
+     <li><a href="Projects.html">Projects</a></li>
+     <li><a href="Blog.html" class="active">Blog</a></li>
+     <li><a href="Contact.html">Contact</a></li>
+     <li><a href="Dashboard.html">Dashboard</a></li>
+    
+    <div class="auth-buttons">
+     <a href="Login.html" class="btn">Login / Sign Up</a>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <!-- Page Hero -->
+   <section class="page-hero">
+    <img src="images/5.webp" alt="Cybersecurity Blog" class="page-hero-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+    <div class="page-hero-content">
+     <h1>Security Insights &amp; Trends</h1>
+     <p>Stay ahead of cyber threats with expert analysis, industry trends, and actionable security strategies</p>
+    </div>
+   </section>
+   <div class="blog-container">
+    <!-- Featured Article -->
+    <article class="featured-article">
+     <img src="images/10.webp" alt="Featured Article" class="featured-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+     <div class="featured-content">
+      <div class="featured-badge">
+       🔥 Featured Article
+      </div>
+      <h2>The Rise of AI-Powered Cyber Attacks: What You Need to Know</h2>
+      <div class="featured-meta">
+       <span class="meta-item">📅 December 15, 2024</span>
+       <span class="meta-item">👤 Dr. Sarah Chen</span>
+       <span class="meta-item">⏱️ 12 min read</span>
+      </div>
+      <p>Artificial intelligence is revolutionizing cybersecurity—but it's also empowering attackers. Discover how AI-driven threats are evolving and learn the essential strategies to protect your organization from this new generation of sophisticated cyber attacks.</p>
+      <a href="404home11.html" class="read-more">Read Full Article →</a>
+     </div>
+    </article>
+    <!-- Category Filter -->
+    <section class="category-filter">
+     <div class="filter-buttons">
+      <button class="filter-btn active" data-category="all">All Articles</button>
+      <button class="filter-btn" data-category="threat-intelligence">Threat Intelligence</button>
+      <button class="filter-btn" data-category="best-practices">Best Practices</button>
+      <button class="filter-btn" data-category="case-studies">Case Studies</button>
+      <button class="filter-btn" data-category="compliance">Compliance</button>
+      <button class="filter-btn" data-category="cloud-security">Cloud Security</button>
+     </div>
+    </section>
+    <!-- Blog Grid -->
+    <section class="blog-grid" id="blogGrid">
+     <!-- Blog Card 1 -->
+     <article class="blog-card" data-category="threat-intelligence">
+      <img src="images/11.webp" alt="Zero-Day Exploits" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Threat Intelligence</span>
+       <h3>Zero-Day Exploits: Understanding the Silent Killers</h3>
+       <p class="blog-excerpt">Learn how zero-day vulnerabilities work, why they're so dangerous, and discover proactive defense strategies to protect your systems before patches are available.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/14.webp" alt="Michael Rodriguez" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Michael Rodriguez</span>
+          <span class="blog-date">Dec 10, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">8 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 2 -->
+     <article class="blog-card" data-category="best-practices">
+      <img src="images/12.webp" alt="Password Security" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Best Practices</span>
+       <h3>Beyond Passwords: Implementing Passwordless Authentication</h3>
+       <p class="blog-excerpt">Passwords are the weakest link in cybersecurity. Explore modern passwordless authentication methods including biometrics, hardware keys, and magic links.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/15.webp" alt="Emily Watson" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Emily Watson</span>
+          <span class="blog-date">Dec 8, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">6 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 3 -->
+     <article class="blog-card" data-category="case-studies">
+      <img src="images/16.webp" alt="Ransomware Recovery" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Case Studies</span>
+       <h3>How We Stopped a $15M Ransomware Attack in 90 Minutes</h3>
+       <p class="blog-excerpt">A detailed breakdown of our rapid response to a sophisticated ransomware attack on a Fortune 500 company, including tactical decisions and lessons learned.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/17.webp" alt="David Kim" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">David Kim</span>
+          <span class="blog-date">Dec 5, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">15 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 4 -->
+     <article class="blog-card" data-category="compliance">
+      <img src="images/18.webp" alt="GDPR Compliance" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Compliance</span>
+       <h3>GDPR, CCPA, and Beyond: Global Privacy Regulations Guide</h3>
+       <p class="blog-excerpt">Navigate the complex landscape of international data privacy regulations with our comprehensive guide to compliance requirements and implementation strategies.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/19.webp" alt="Lisa Thompson" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Lisa Thompson</span>
+          <span class="blog-date">Dec 3, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">10 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 5 -->
+     <article class="blog-card" data-category="cloud-security">
+      <img src="images/20.webp" alt="Cloud Security" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Cloud Security</span>
+       <h3>Securing Multi-Cloud Environments: A Practical Approach</h3>
+       <p class="blog-excerpt">As organizations adopt AWS, Azure, and GCP simultaneously, learn how to maintain consistent security policies across diverse cloud platforms.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/14.webp" alt="James Parker" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">James Parker</span>
+          <span class="blog-date">Nov 30, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">9 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 6 -->
+     <article class="blog-card" data-category="threat-intelligence">
+      <img src="images/11.webp" alt="Phishing Evolution" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Threat Intelligence</span>
+       <h3>The Evolution of Phishing: Recognizing Modern Social Engineering</h3>
+       <p class="blog-excerpt">Phishing attacks have become incredibly sophisticated. Discover the latest tactics attackers use and how to train your team to spot them.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/15.webp" alt="Rachel Green" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Rachel Green</span>
+          <span class="blog-date">Nov 28, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">7 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 7 -->
+     <article class="blog-card" data-category="best-practices">
+      <img src="images/12.webp" alt="Security Training" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Best Practices</span>
+       <h3>Building a Security-First Culture: Training That Actually Works</h3>
+       <p class="blog-excerpt">Traditional security training fails. Learn how to create engaging, effective programs that transform employees into your strongest defense layer.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/16.webp" alt="Tom Anderson" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Tom Anderson</span>
+          <span class="blog-date">Nov 25, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">11 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 8 -->
+     <article class="blog-card" data-category="case-studies">
+      <img src="images/17.webp" alt="Data Breach Prevention" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Case Studies</span>
+       <h3>Preventing the Breach: How Proactive Monitoring Saved $50M</h3>
+       <p class="blog-excerpt">Discover how our 24/7 security operations center detected and neutralized an advanced persistent threat before it could exfiltrate sensitive data.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/18.webp" alt="Maria Garcia" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Maria Garcia</span>
+          <span class="blog-date">Nov 22, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">13 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 9 -->
+     <article class="blog-card" data-category="cloud-security">
+      <img src="images/19.webp" alt="Kubernetes Security" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Cloud Security</span>
+       <h3>Kubernetes Security: From Container to Cluster</h3>
+       <p class="blog-excerpt">Secure your containerized applications with comprehensive strategies covering network policies, RBAC, secrets management, and runtime protection.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/20.webp" alt="Chris Lee" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Chris Lee</span>
+          <span class="blog-date">Nov 20, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">14 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 10 -->
+     <article class="blog-card" data-category="compliance">
+      <img src="images/10.webp" alt="SOC 2 Compliance" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Compliance</span>
+       <h3>SOC 2 Compliance in 90 Days: A Step-by-Step Blueprint</h3>
+       <p class="blog-excerpt">Fast-track your SOC 2 certification with our proven methodology. Learn what auditors really look for and how to prepare your organization efficiently.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/11.webp" alt="Jennifer White" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Jennifer White</span>
+          <span class="blog-date">Nov 18, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">12 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 11 -->
+     <article class="blog-card" data-category="threat-intelligence">
+      <img src="images/12.webp" alt="APT Groups" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Threat Intelligence</span>
+       <h3>Advanced Persistent Threats: Tactics, Techniques, and Procedures</h3>
+       <p class="blog-excerpt">Deep dive into the world of state-sponsored hacking groups, their methodologies, and how to defend against long-term, targeted attacks.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/14.webp" alt="Robert Chen" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Robert Chen</span>
+          <span class="blog-date">Nov 15, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">16 min read</span>
+       </div>
+      </div>
+     </article>
+     <!-- Blog Card 12 -->
+     <article class="blog-card" data-category="best-practices">
+      <img src="images/16.webp" alt="Incident Response" class="blog-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="blog-content">
+       <span class="blog-category">Best Practices</span>
+       <h3>Incident Response Playbook: Your First 60 Minutes Matter Most</h3>
+       <p class="blog-excerpt">When a security incident occurs, every second counts. Master the critical steps to contain threats, minimize damage, and recover quickly.</p>
+       <div class="blog-footer">
+        <div class="blog-author">
+         <img src="images/15.webp" alt="Amanda Foster" class="author-avatar" onerror="this.style.display='none'">
+         <div class="author-info">
+          <span class="author-name">Amanda Foster</span>
+          <span class="blog-date">Nov 12, 2024</span>
+         </div>
+        </div>
+        <span class="read-time">10 min read</span>
+       </div>
+      </div>
+     </article>
+    </section>
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+     <h2>Stay Informed, Stay Secure</h2>
+     <p>Get the latest cybersecurity insights, threat intelligence, and best practices delivered straight to your inbox every week.</p>
+     <form class="newsletter-form" id="newsletterForm">
+      <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+      <button type="submit" class="newsletter-btn">Subscribe Now</button>
+     </form>
+     <div class="success-message" id="successMessage">
+      ✅ Thank you for subscribing! Check your inbox for confirmation.
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer>
+  <div class="footer-content">
+    <div class="footer-section">
+     <div class="footer-logo">
+      <img src="images/logo.webp" alt="SecureBank Pro Logo" onerror="this.style.display='none'">
+     </div>
+     <p>Leading provider of comprehensive cybersecurity solutions. Protecting businesses worldwide from cyber threats with cutting-edge technology and expert security services.</p>
+     <div class="social-media" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Facebook">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Instagram">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="LinkedIn">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="404home11.html" target="_blank" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Twitter">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+      </a>
+     </div>
+    </div>
+    <div class="footer-section">
+     <h3>Quick Links</h3>
+     <a href="about.html">About Us</a>
+     <a href="Services.html">Our Services</a>
+     <a href="Projects.html">Projects</a>
+     <a href="Contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+     <h3>Services</h3>
+     <a href="404home11.html">Penetration Testing</a>
+     <a href="404home11.html">Security Audits</a>
+     <a href="404home11.html">Compliance Solutions</a>
+     <a href="404home11.html">Incident Response</a>
+    </div>
+    <div class="footer-section">
+      <h3>Our Location</h3>
+      <div class="map-container"><iframe title="Company Location Map" src="https://maps.google.com/maps?q=Chennai,+Tamil+Nadu,+India&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+  </div>
+   <div class="footer-bottom">
+    <p>© 2024 SecureBank Pro. All rights reserved. | Protecting Digital Infrastructure Worldwide</p>
+  </div>
+  </footer>
+  <style>
+    @media screen and (max-width: 768px) {
+      header { min-height: 68px !important; }
+      nav { position: relative !important; min-height: 68px !important; padding: 0.75rem 1rem !important; }
+      .logo img { height: 36px !important; }
+      .mobile-menu-toggle {
+        position: absolute !important;
+        top: 50% !important;
+        right: 12px !important;
+        transform: translateY(-50%) !important;
+        width: 40px !important;
+        height: 40px !important;
+      }
+      .mobile-menu-toggle.is-open {
+        transform: translateY(-50%) rotate(90deg) !important;
+      }
+    }
+  </style>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+        // Header hide on scroll
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        const scrollThreshold = 100;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > scrollThreshold) {
+                if (scrollTop > lastScrollTop) {
+                    // Scrolling down
+                    header.style.transform = 'translateY(-100%)';
+                    header.style.transition = 'transform 0.3s ease';
+                } else {
+                    // Scrolling up
+                    header.style.transform = 'translateY(0)';
+                }
+            } else {
+                // At top of page
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const open = navLinks.classList.contains('active');
+                mobileMenuToggle.textContent = open ? '✕' : '☰';
+                mobileMenuToggle.classList.toggle('is-open', open);
+                
+                // Close all dropdowns when closing mobile menu
+                if (!open) {
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+        }
+
+        // Mobile dropdown functionality
+        const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const dropdown = toggle.parentElement;
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                if (!e.target.closest('.dropdown')) {
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            }
+        });
+
+        // Close mobile menu when clicking on dropdown links
+        document.querySelectorAll('.dropdown-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    mobileMenuToggle.textContent = '☰';
+                    mobileMenuToggle.classList.remove('is-open');
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+        });
+
+        // Category filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const blogCards = document.querySelectorAll('.blog-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                blogCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        const successMessage = document.getElementById('successMessage');
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            successMessage.style.display = 'block';
+            newsletterForm.reset();
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+
+        // Element SDK Configuration
+        const defaultConfig = {
+            site_title: "SecureBank Pro",
+            page_title: "Security Insights & Trends",
+            page_subtitle: "Stay ahead of cyber threats with expert analysis, industry trends, and actionable security strategies",
+            featured_title: "The Rise of AI-Powered Cyber Attacks: What You Need to Know",
+            footer_text: "© 2024 SecureBank Pro. All rights reserved. | Protecting Digital Infrastructure Worldwide"
+        };
+
+        const element = {
+            defaultConfig: defaultConfig,
+            onConfigChange: async (config) => {
+                const logoSpan = document.querySelector('.logo span');
+                if (logoSpan) {
+                    logoSpan.textContent = config.site_title || defaultConfig.site_title;
+                }
+
+                const footerLogoSpan = document.querySelector('.footer-logo span');
+                if (footerLogoSpan) {
+                    footerLogoSpan.textContent = config.site_title || defaultConfig.site_title;
+                }
+
+                const pageTitle = document.querySelector('.page-hero h1');
+                if (pageTitle) {
+                    pageTitle.textContent = config.page_title || defaultConfig.page_title;
+                }
+
+                const pageSubtitle = document.querySelector('.page-hero p');
+                if (pageSubtitle) {
+                    pageSubtitle.textContent = config.page_subtitle || defaultConfig.page_subtitle;
+                }
+
+                const featuredTitle = document.querySelector('.featured-content h2');
+                if (featuredTitle) {
+                    featuredTitle.textContent = config.featured_title || defaultConfig.featured_title;
+                }
+
+                const footerText = document.querySelector('.footer-bottom p');
+                if (footerText) {
+                    footerText.textContent = config.footer_text || defaultConfig.footer_text;
+                }
+            },
+            mapToCapabilities: (config) => ({
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["page_title", config.page_title || defaultConfig.page_title],
+                ["page_subtitle", config.page_subtitle || defaultConfig.page_subtitle],
+                ["featured_title", config.featured_title || defaultConfig.featured_title],
+                ["footer_text", config.footer_text || defaultConfig.footer_text]
+            ])
+        };
+
+        if (window.elementSdk) {
+            window.elementSdk.init(element);
+        }
+    </script>
+  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a719e7345c17e8a',t:'MTc2NDU4MTk4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+  <!-- Mobile Menu JavaScript -->
+  <script src="mobile-menu.js"></script>
+ </body>
+</html>

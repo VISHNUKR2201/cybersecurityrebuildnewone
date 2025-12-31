@@ -1,0 +1,39 @@
+/* Debug CSS for Mobile Menu - Add this temporarily to test */
+@media screen and (max-width: 768px) {
+  /* Make mobile menu toggle very visible for testing */
+  .mobile-menu-toggle {
+    background: red !important;
+    color: white !important;
+    border: 3px solid yellow !important;
+    font-size: 2rem !important;
+    padding: 1rem !important;
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    z-index: 9999 !important;
+    display: block !important;
+  }
+  
+  /* Make nav links very visible when active */
+  .nav-links.active {
+    background: blue !important;
+    color: white !important;
+    position: fixed !important;
+    top: 80px !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9998 !important;
+    display: block !important;
+  }
+  
+  .nav-links.active li {
+    background: green !important;
+    margin: 5px !important;
+    padding: 10px !important;
+  }
+  
+  .nav-links.active a {
+    color: white !important;
+    font-size: 1.2rem !important;
+  }
+}

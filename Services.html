@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services - SecureBank Pro</title>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100%;
+            width: 100%;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            border-bottom: 2px solid #00ff88;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+            width: 100%;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.5));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(10, 14, 39, 0.98);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-arrow {
+            margin-left: 0.3rem;
+            font-size: 0.8rem;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            font-size: 1.5rem;
+            padding: 0.5rem 0.8rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+            background: #00ff88;
+            color: #0a0e27;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid #00ff88;
+            background: transparent;
+            color: #00ff88;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #00ff88;
+            color: #0a0e27;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .page-hero-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3);
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Services Container */
+        .services-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Service Intro */
+        .service-intro {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .service-intro h2 {
+            font-size: 2.5rem;
+            color: #00ff88;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-intro p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        /* Main Services Grid */
+        .main-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .service-card {
+            background: rgba(26, 31, 58, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: #00ff88;
+            box-shadow: 0 20px 50px rgba(0, 255, 136, 0.4);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-content h3 {
+            color: #00ff88;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-content p {
+            color: #b0b0b0;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            color: #e0e0e0;
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Detailed Services Section */
+        .detailed-services {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #00ff88;
+            margin-bottom: 3rem;
+        }
+
+        .service-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .service-detail.reverse {
+            direction: rtl;
+        }
+
+        .service-detail.reverse > * {
+            direction: ltr;
+        }
+
+        .service-detail-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid #00ff88;
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .service-detail-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.5);
+        }
+
+        .service-detail-content h3 {
+            font-size: 2rem;
+            color: #00ff88;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-detail-content p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .service-detail-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-detail-content ul li {
+            color: #e0e0e0;
+            padding: 0.7rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .service-detail-content ul li::before {
+            content: '●';
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-size: 1.5rem;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: rgba(26, 31, 58, 0.4);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 4rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: rgba(10, 14, 39, 0.8);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            border-color: #00ff88;
+            box-shadow: 0 20px 50px rgba(0, 255, 136, 0.4);
+        }
+
+        .pricing-card.featured {
+            border-color: #00ff88;
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #00ff88;
+            color: #0a0e27;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .pricing-card h3 {
+            color: #00ff88;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card .price {
+            font-size: 3rem;
+            color: #e0e0e0;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-card .period {
+            color: #b0b0b0;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            color: #e0e0e0;
+            padding: 0.7rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Process Section */
+        .process-section {
+            margin-bottom: 4rem;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .process-step {
+            background: rgba(26, 31, 58, 0.6);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .process-step::before {
+            content: attr(data-step);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00ff88;
+            color: #0a0e27;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .process-step:hover {
+            transform: translateY(-10px);
+            border-color: #00ff88;
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.4);
+        }
+
+        .process-step h4 {
+            color: #00ff88;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            margin-top: 1rem;
+        }
+
+        .process-step p {
+            color: #b0b0b0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Industries Section */
+        .industries-section {
+            background: rgba(26, 31, 58, 0.4);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 4rem;
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .industry-card {
+            background: rgba(10, 14, 39, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #00ff88;
+            transition: all 0.3s ease;
+        }
+
+        .industry-card:hover {
+            transform: translateX(10px);
+            box-shadow: -5px 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .industry-card h4 {
+            color: #00ff88;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .industry-card p {
+            color: #b0b0b0;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 217, 255, 0.1));
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: #00ff88;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #00ff88;
+            color: #0a0e27;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: #00ff88;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 2px solid #00ff88;
+            margin-top: 4rem;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.4));
+        }
+
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #00ff88;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            color: #b0b0b0;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .service-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .service-detail.reverse {
+                direction: ltr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                flex-wrap: wrap;
+                padding: 0.75rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.8rem; /* Increased from 1.4rem */
+            }
+
+            .logo img {
+                height: 45px; /* Increased from 35px */
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 0.25rem;
+                background: rgba(26, 31, 58, 0.95);
+                border-radius: 12px;
+                padding: 0.5rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 0;
+                border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+
+            .dropdown-menu {
+                position: static;
+                background: rgba(0, 255, 136, 0.05);
+                border: none;
+                border-radius: 0;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                display: none;
+                padding: 0;
+                margin-top: 0.25rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .dropdown.active .dropdown-menu { display: block; max-height: 200px; }
+
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .page-hero {
+                height: 300px;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .page-hero p {
+                font-size: 1rem;
+            }
+
+            .service-intro h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .main-services {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card img {
+                height: 250px;
+            }
+
+            .service-detail-image {
+                height: 300px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem; /* Added logo size for mobile */
+            }
+
+            .logo img {
+                height: 40px; /* Added logo image size for mobile */
+            }
+
+            nav {
+                padding: 1.2rem 0.8rem; /* Added nav padding for mobile */
+            }
+
+            .page-hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .service-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .pricing-card .price {
+                font-size: 2.5rem;
+            }
+        }
+ </style>
+  <!-- Mobile Responsive CSS -->
+  <link rel="stylesheet" href="mobile-responsive.css">
+ <style>@view-transition { navigation: auto; }</style>
+  <!-- Mobile Responsive CSS -->
+  <link rel="stylesheet" href="mobile-responsive.css">
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <style>
+    .logo{display:flex;align-items:center;gap:.8rem;font-size:1.8rem;font-weight:bold;color:#00ff88;text-shadow:0 0 10px rgba(0,255,136,.5);}
+    .logo img{height:45px;width:auto;filter:drop-shadow(0 0 10px rgba(0,255,136,.5));}
+    .nav-links{display:flex;list-style:none;gap:2rem;align-items:center;}
+    .nav-links a{color:#e0e0e0;text-decoration:none;font-weight:500;transition:all .3s ease;position:relative;}
+    .nav-links a:hover{color:#00ff88;}
+    .map-container{width:100%;height:300px;border-radius:12px;overflow:hidden;border:2px solid rgba(0,255,136,.3);} 
+    .map-container iframe{width:100%;height:100%;border:none;}
+  </style>
+  <style>
+        .dropdown { position: relative; }
+        .dropdown-toggle { display: flex; align-items: center; gap: 4px; }
+        .dropdown-arrow { font-size: 0.7rem; margin-left: 2px; transition: transform 0.3s ease; }
+        .dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: rgba(26, 31, 58, 0.95); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 10px; padding: 0.5rem 0; min-width: 180px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu a { display: block; padding: 0.8rem 1.5rem; border-bottom: 1px solid rgba(0,255,136,0.1); color: #e0e0e0; text-decoration: none; transition: all 0.3s ease; }
+        .dropdown-menu a:last-child { border-bottom: none; }
+        .dropdown-menu a:hover { background: rgba(0,255,136,0.1); color: #00ff88; padding-left: 2rem; }
+  </style>
+  <style>
+    @media (max-width: 768px) {
+      .dropdown { position: static; }
+      .dropdown-toggle { justify-content: center; padding: 0.6rem 0.8rem; line-height: 1.2; }
+      .dropdown-menu { position: static; background: rgba(0, 255, 136, 0.05); border: none; border-radius: 0; opacity: 1; visibility: visible; transform: none; box-shadow: none; display: none; padding: 0; margin-top: 0.25rem; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+      .dropdown.active .dropdown-menu { display: block; max-height: 200px; }
+      .dropdown-menu a { padding: 0.6rem 1.25rem; border-bottom: 1px solid rgba(0,255,136,0.1); background: rgba(26, 31, 58, 0.8); }
+      .dropdown-arrow { transition: transform 0.3s ease; }
+      .dropdown.active .dropdown-arrow { transform: rotate(180deg); }
+      .auth-buttons { display: flex; width: 100%; justify-content: center; margin-top: 1rem; }
+      .footer-section { text-align: center; }
+      .footer-logo { justify-content: center; }
+    }
+  </style>
+  <style>
+    @media (max-width: 768px) { .social-media { justify-content: center; } }
+  </style>
+  
+  <!-- Beautiful Mobile Menu CSS -->
+  <style>
+    @media screen and (max-width: 768px) {
+      /* Remove header border in mobile */
+      header {
+        border-bottom: none !important;
+      }
+      
+      /* Beautiful small mobile menu toggle */
+      .mobile-menu-toggle {
+        display: flex !important;
+        position: absolute !important;
+        right: 1rem !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        background: rgba(0, 255, 136, 0.1) !important;
+        border: 1px solid rgba(0, 255, 136, 0.3) !important;
+        color: #00ff88 !important;
+        font-size: 1.2rem !important;
+        padding: 0.4rem !important;
+        cursor: pointer !important;
+        border-radius: 6px !important;
+        z-index: 1001 !important;
+        width: 36px !important;
+        height: 36px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 2px 8px rgba(0, 255, 136, 0.2) !important;
+      }
+      
+      .mobile-menu-toggle:hover {
+        background: rgba(0, 255, 136, 0.2) !important;
+        border-color: #00ff88 !important;
+        transform: translateY(-50%) scale(1.05) !important;
+        box-shadow: 0 4px 12px rgba(0, 255, 136, 0.3) !important;
+      }
+      
+      .mobile-menu-toggle.is-open {
+        background: rgba(0, 255, 136, 0.9) !important;
+        color: #0a0e27 !important;
+        border-color: #00ff88 !important;
+        transform: translateY(-50%) rotate(90deg) !important;
+      }
+      
+      /* Compact nav for mobile - reduce space */
+      header {
+        border-bottom: none !important;
+        width: 100% !important;
+      }
+      
+      nav {
+        position: relative !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0.75rem 1rem !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        min-height: 60px !important;
+      }
+      
+      .logo {
+        font-size: 1.3rem !important;
+        flex-shrink: 0 !important;
+      }
+      
+      .logo img {
+        height: 32px !important;
+        width: auto !important;
+      }
+      
+      /* Mobile menu dropdown - fix green line alignment */
+      .nav-links {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% - 2px) !important;
+        left: -2px !important;
+        right: -2px !important;
+        background: rgba(10, 14, 39, 0.98) !important;
+        border: 2px solid #00ff88 !important;
+        border-top: none !important;
+        border-radius: 0 0 12px 12px !important;
+        padding: 0.5rem 0 !important;
+        z-index: 999 !important;
+        flex-direction: column !important;
+        box-shadow: 0 8px 32px rgba(0, 255, 136, 0.3) !important;
+      }
+      
+      .nav-links.active {
+        display: flex !important;
+      }
+      
+      .nav-links li {
+        width: 100% !important;
+        text-align: center !important;
+        border-bottom: 1px solid rgba(0, 255, 136, 0.1) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      
+      .nav-links li:last-child {
+        border-bottom: none !important;
+      }
+      
+      .nav-links a {
+        color: #e0e0e0 !important;
+        text-decoration: none !important;
+        padding: 0.7rem 1rem !important;
+        display: block !important;
+        transition: all 0.3s ease !important;
+        font-size: 0.95rem !important;
+      }
+      
+      .nav-links a:hover {
+        background: rgba(0, 255, 136, 0.1) !important;
+        color: #00ff88 !important;
+      }
+      
+      /* Auth buttons in mobile menu - reduced spacing */
+      .auth-buttons {
+        padding: 0.7rem 1rem !important;
+        border-top: 1px solid rgba(0, 255, 136, 0.2) !important;
+        margin-top: 0 !important;
+      }
+      
+      .auth-buttons .btn {
+        width: 100% !important;
+        max-width: 200px !important;
+        margin: 0 auto !important;
+        padding: 0.6rem 1.2rem !important;
+        font-size: 0.9rem !important;
+      }
+    }
+    
+    /* Hide mobile menu on desktop */
+    @media screen and (min-width: 769px) {
+      .mobile-menu-toggle {
+        display: none !important;
+      }
+    }
+  </style>
+  <style>
+    @media screen and (max-width: 768px) {
+      header { min-height: 68px !important; }
+      nav { position: relative !important; min-height: 68px !important; padding: 0.75rem 1rem !important; }
+      .logo img { height: 36px !important; }
+      .mobile-menu-toggle {
+        position: absolute !important;
+        top: 50% !important;
+        right: 12px !important;
+        transform: translateY(-50%) !important;
+        width: 40px !important;
+        height: 40px !important;
+      }
+      .mobile-menu-toggle.is-open {
+        transform: translateY(-50%) rotate(90deg) !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <header>
+   <nav>
+    <a href="index.html" class="logo">
+      <img src="images/logo.webp" alt="SecureBank Pro Logo" onerror="this.style.display='none'">
+    </a>
+    
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+    
+    <ul class="nav-links" id="navLinks">
+     <li class="dropdown">
+       <a href="index.html" class="dropdown-toggle">Home <span class="dropdown-arrow">▼</span></a>
+       <div class="dropdown-menu">
+         <a href="home2.html">Homepage 2</a>
+       </div>
+     </li>
+     <li><a href="about.html">About</a></li>
+     <li><a href="Services.html">Services</a></li>
+     <li><a href="Projects.html">Projects</a></li>
+     <li><a href="Blog.html">Blog</a></li>
+     <li><a href="Contact.html">Contact Us</a></li>
+     <li><a href="Dashboard.html">Dashboard</a></li>
+     
+     <div class="auth-buttons">
+       <a href="Login.html" class="btn">Login / Sign Up</a>
+     </div>
+    </ul>
+   </nav>
+  </header>
+  <main><!-- Page Hero -->
+  <section class="page-hero"><img src="images/7.webp" alt="Cybersecurity Services" class="page-hero-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+    <div class="page-hero-content">
+     <h1>Comprehensive Cybersecurity Services</h1>
+     <p>Protecting your digital assets with industry-leading security solutions and expert threat management</p>
+    </div>
+   </section>
+   <div class="services-container"><!-- Service Intro -->
+    <section class="service-intro">
+     <h2>Enterprise-Grade Security Solutions</h2>
+     <p>In today's digital landscape, cyber threats are more sophisticated than ever. Our comprehensive suite of cybersecurity services provides multi-layered protection tailored to your organization's unique needs. From proactive threat hunting to rapid incident response, we deliver the expertise and technology required to safeguard your critical assets.</p>
+     <p>With over 14 years of experience protecting businesses worldwide, our certified security professionals combine cutting-edge technology with proven methodologies to create robust defense strategies that evolve with the threat landscape.</p>
+    </section><!-- Main Services Cards -->
+    <section class="main-services">
+     <div class="service-card"><img src="images/10.webp" alt="Penetration Testing" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-content">
+       <div class="service-icon">
+        🎯
+       </div>
+       <h3>Penetration Testing</h3>
+       <p>Identify security weaknesses before malicious actors do. Our ethical hackers simulate real-world attacks to test your defenses comprehensively.</p>
+       <ul class="service-features">
+        <li>External &amp; internal network penetration testing</li>
+        <li>Web application security assessments</li>
+        <li>Mobile application testing (iOS &amp; Android)</li>
+        <li>Social engineering simulations</li>
+        <li>Red team operations</li>
+        <li>Detailed remediation roadmap</li>
+       </ul><a href="404home11.html" class="btn">Request Assessment</a>
+      </div>
+     </div>
+     <div class="service-card"><img src="images/11.webp" alt="Security Operations Center" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-content">
+       <div class="service-icon">
+        🔍
+       </div>
+       <h3>24/7 Security Operations </h3>
+       <p>Round-the-clock monitoring and threat detection by our expert security analysts using advanced SIEM technology complance monitoring.</p>
+       <ul class="service-features">
+        <li>Real-time security event monitoring</li>
+        <li>Threat intelligence correlation</li>
+        <li>Automated incident response</li>
+        <li>Security event log analysis</li>
+        <li>Vulnerability management</li>
+        <li>Compliance reporting</li>
+       </ul><a href="404home11.html" class="btn">Start Monitoring</a>
+      </div>
+     </div>
+     <div class="service-card"><img src="images/12.webp" alt="Cloud Security" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-content">
+       <div class="service-icon">
+        ☁️
+       </div>
+       <h3>Cloud Security Solutions</h3>
+       <p>Comprehensive cloud security across AWS, Azure, Google Cloud, and multi-cloud environments with continuous compliance monitoring.</p>
+       <ul class="service-features">
+        <li>Cloud security architecture design</li>
+        <li>Configuration audits &amp; hardening</li>
+        <li>Identity &amp; access management (IAM)</li>
+        <li>Data encryption &amp; key management</li>
+        <li>Container &amp; Kubernetes security</li>
+        <li>Cloud compliance assessments</li>
+       </ul><a href="404home11.html" class="btn">Secure Your Cloud</a>
+      </div>
+     </div>
+     <div class="service-card"><img src="images/18.webp" alt="Incident Response" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-content">
+       <div class="service-icon">
+        🚨
+       </div>
+       <h3>Incident Response &amp; Forensics</h3>
+       <p>Rapid response to security breaches with expert containment, investigation, and recovery services to minimize damage.</p>
+       <ul class="service-features">
+        <li>24/7 emergency response hotline</li>
+        <li>Breach containment &amp; eradication</li>
+        <li>Digital forensics investigation</li>
+        <li>Malware analysis &amp; reverse engineering</li>
+        <li>Evidence collection &amp; preservation</li>
+        <li>Post-incident remediation planning</li>
+       </ul><a href="404home11.html" class="btn">Emergency Support</a>
+      </div>
+     </div>
+     <div class="service-card"><img src="images/14.webp" alt="Compliance Services" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-content">
+       <div class="service-icon">
+        📋
+       </div>
+       <h3>Compliance &amp; Risk Management</h3>
+       <p>Ensure regulatory compliance and manage cybersecurity risks with comprehensive auditing and governance frameworks.</p>
+       <ul class="service-features">
+        <li>ISO 27001, SOC 2, HIPAA, PCI DSS</li>
+        <li>GDPR &amp; privacy compliance</li>
+        <li>Risk assessment &amp; mitigation</li>
+        <li>Security policy development</li>
+        <li>Third-party risk management</li>
+        <li>Compliance gap analysis</li>
+       </ul><a href="404home11.html" class="btn">Achieve Compliance</a>
+      </div>
+     </div>
+     <div class="service-card"><img src="images/16.webp" alt="Security Training" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-content">
+       <div class="service-icon">
+        🎓
+       </div>
+       <h3>Security Awareness Training</h3>
+       <p>Educate your workforce to become your first line of defense against social engineering and cyber threats.</p>
+       <ul class="service-features">
+        <li>Interactive security training modules</li>
+        <li>Simulated phishing campaigns</li>
+        <li>Role-based security education</li>
+        <li>Security culture development</li>
+        <li>Executive security briefings</li>
+        <li>Certification preparation courses</li>
+       </ul><a href="404home11.html" class="btn">Train Your Team</a>
+      </div>
+     </div>
+    </section><!-- Detailed Services with Images -->
+    <section class="detailed-services">
+     <h2 class="section-title">In-Depth Service Offerings</h2>
+     <div class="service-detail"><img src="images/15.webp" alt="Network Security" class="service-detail-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-detail-content">
+       <h3>🔒 Network Security Architecture</h3>
+       <p>Design and implement robust network security infrastructure that protects against unauthorized access, data breaches, and cyber attacks. Our network security solutions provide comprehensive protection for your digital perimeter.</p>
+       <ul>
+        <li>Next-generation firewall deployment and management</li>
+        <li>Intrusion detection and prevention systems (IDS/IPS)</li>
+        <li>Network segmentation and micro-segmentation</li>
+        <li>Virtual private network (VPN) solutions</li>
+        <li>Zero Trust network architecture implementation</li>
+        <li>Network access control (NAC) systems</li>
+        <li>DDoS protection and traffic filtering</li>
+       </ul>
+      </div>
+     </div>
+     <div class="service-detail reverse"><img src="images/17.webp" alt="Threat Intelligence" class="service-detail-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-detail-content">
+       <h3>🎯 Threat Intelligence &amp; Hunting</h3>
+       <p>Stay ahead of emerging threats with our proactive threat intelligence services. We continuously monitor the threat landscape and hunt for hidden threats within your environment before they cause damage.</p>
+       <ul>
+        <li>Real-time threat intelligence feeds and analysis</li>
+        <li>Adversary tactics, techniques, and procedures (TTP) tracking</li>
+        <li>Dark web monitoring for compromised credentials</li>
+        <li>Proactive threat hunting in your environment</li>
+        <li>Indicators of compromise (IOC) identification</li>
+        <li>Threat landscape reports and briefings</li>
+        <li>Integration with security operations workflows</li>
+       </ul>
+      </div>
+     </div>
+     <div class="service-detail"><img src="images/19.webp" alt="Data Protection" class="service-detail-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-detail-content">
+       <h3>🛡️ Data Loss Prevention &amp; Encryption</h3>
+       <p>Protect your sensitive data from unauthorized access, exfiltration, and breaches with comprehensive data security solutions including encryption, DLP, and data classification services.</p>
+       <ul>
+        <li>Data discovery and classification</li>
+        <li>Endpoint DLP deployment and management</li>
+        <li>Email and web gateway DLP</li>
+        <li>Encryption key management infrastructure</li>
+        <li>Database security and encryption</li>
+        <li>Data masking and tokenization</li>
+        <li>Secure file sharing and collaboration</li>
+       </ul>
+      </div>
+     </div>
+     <div class="service-detail reverse"><img src="images/20.webp" alt="Application Security" class="service-detail-image" onerror="this.src=''; this.style.background='linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)'">
+      <div class="service-detail-content">
+       <h3>💻 Application Security Testing</h3>
+       <p>Secure your applications throughout the development lifecycle with comprehensive testing services that identify vulnerabilities before deployment and ensure ongoing security.</p>
+       <ul>
+        <li>Static application security testing (SAST)</li>
+        <li>Dynamic application security testing (DAST)</li>
+        <li>Interactive application security testing (IAST)</li>
+        <li>API security testing and monitoring</li>
+        <li>Secure code review and remediation guidance</li>
+        <li>DevSecOps integration and automation</li>
+        <li>Software composition analysis (SCA)</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- Our Process -->
+    <section class="process-section">
+     <h2 class="section-title">Our Security Implementation Process</h2>
+     <div class="process-steps">
+      <div class="process-step" data-step="1">
+       <h4>Initial Assessment</h4>
+       <p>Comprehensive evaluation of your current security posture, infrastructure, and risk profile to establish baseline security metrics.</p>
+      </div>
+      <div class="process-step" data-step="2">
+       <h4>Strategy Development</h4>
+       <p>Create customized security roadmap aligned with your business objectives, compliance requirements, and budget constraints.</p>
+      </div>
+      <div class="process-step" data-step="3">
+       <h4>Implementation</h4>
+       <p>Deploy security solutions with minimal disruption using proven methodologies and best practices for seamless integration.</p>
+      </div>
+      <div class="process-step" data-step="4">
+       <h4>Monitoring &amp; Support</h4>
+       <p>Continuous security monitoring, threat detection, and 24/7 support to ensure ongoing protection and rapid incident response.</p>
+      </div>
+     </div>
+    </section><!-- Pricing -->
+    <section class="pricing-section">
+     <h2 class="section-title">Flexible Pricing Plans</h2>
+     <div class="pricing-grid">
+      <div class="pricing-card">
+       <h3>Essential</h3>
+       <div class="price">
+        $2,999
+       </div>
+       <div class="period">
+        per month
+       </div>
+       <ul class="pricing-features">
+        <li>Vulnerability scanning</li>
+        <li>Basic security monitoring</li>
+        <li>Quarterly security assessments</li>
+        <li>Email &amp; phone support</li>
+        <li>Security awareness training</li>
+        <li>Monthly security reports</li>
+        <li>Email &amp; phone support</li>
+       </ul><a href="404home11.html" class="btn">Get Started</a>
+      </div>
+      <div class="pricing-card featured">
+       <div class="pricing-badge">
+        Most Popular
+       </div>
+       <h3>Professional</h3>
+       <div class="price">
+        $7,999
+       </div>
+       <div class="period">
+        per month
+       </div>
+       <ul class="pricing-features">
+        <li>24/7 SOC monitoring</li>
+        <li>Penetration testing (quarterly)</li>
+        <li>Incident response services</li>
+        <li>Compliance management</li>
+        <li>Advanced threat intelligence</li>
+        <li>Dedicated security analyst</li>
+        <li>Priority support</li>
+       </ul><a href="404home11.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <div class="pricing-card">
+       <h3>Enterprise</h3>
+       <div class="price">
+        Custom
+       </div>
+       <div class="period">
+        tailored pricing
+       </div>
+       <ul class="pricing-features">
+        <li>Fully managed security operations</li>
+        <li>Red team engagements</li>
+        <li>Custom security solutions</li>
+        <li>Dedicated security team</li>
+        <li>Advanced forensics capabilities</li>
+        <li>Executive security briefings</li>
+        <li>White-glove service</li>
+       </ul><a href="#contact" class="btn">Contact Sales</a>
+      </div>
+     </div>
+    </section><!-- Industries We Serve -->
+    <section class="industries-section">
+     <h2 class="section-title">Industries We Protect</h2>
+     <div class="industries-grid">
+      <div class="industry-card">
+       <h4>🏦 Financial Services</h4>
+       <p>Specialized security for banks, fintech companies, and financial institutions with expertise in payment security, fraud detection, and regulatory compliance including PCI DSS and SOX.</p>
+      </div>
+      <div class="industry-card">
+       <h4>🏥 Healthcare</h4>
+       <p>HIPAA-compliant security solutions protecting patient data, medical devices, and healthcare infrastructure with focus on privacy, data integrity, and availability of critical systems.</p>
+      </div>
+      <div class="industry-card">
+       <h4>🛒 E-Commerce &amp; Retail</h4>
+       <p>Comprehensive security for online merchants, payment processors, and retail chains including PCI DSS compliance, fraud prevention, and customer data protection.</p>
+      </div>
+      <div class="industry-card">
+       <h4>🏭 Manufacturing</h4>
+       <p>Industrial control system (ICS) and operational technology (OT) security protecting production environments, supply chains, and intellectual property from cyber threats.</p>
+      </div>
+      <div class="industry-card">
+       <h4>🎓 Education</h4>
+       <p>Security solutions for educational institutions protecting student data, research information, and academic systems while maintaining open collaboration environments.</p>
+      </div>
+      <div class="industry-card">
+       <h4>⚖️ Legal &amp; Professional Services</h4>
+       <p>Confidentiality-focused security for law firms and professional services protecting client privileged information, case data, and maintaining attorney-client confidentiality.</p>
+      </div>
+     </div>
+    </section><!-- Call to Action -->
+    <section class="cta-section" id="contact">
+     <h2>Ready to Strengthen Your Security Posture?</h2>
+     <p>Our cybersecurity experts are ready to assess your security needs and develop a customized protection strategy. Contact us today for a free consultation and take the first step toward comprehensive security.</p>
+     <div class="cta-buttons"><a href="404home11.html" class="btn btn-primary">Schedule Consultation</a> <a href="404home11.html" class="btn">Learn More About Us</a>
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer>
+   <div class="footer-content">
+    <div class="footer-section">
+     <div class="footer-logo"><img src="images/logo.webp" alt="SecureBank Pro Logo" onerror="this.style.display='none'">
+     </div>
+     <p>Leading provider of comprehensive cybersecurity solutions. Protecting businesses worldwide from cyber threats with cutting-edge technology and expert security services.</p>
+     <div class="social-media" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Facebook">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Instagram">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.40z"/></svg>
+      </a>
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="LinkedIn">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="404home11.html" target="_blank" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Twitter">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+      </a>
+     </div>
+    </div>
+    <div class="footer-section">
+     <h3>Quick Links</h3><a href="about.html">About Us</a> <a href="Services.html">Our Services</a> <a href="Blog.html">Blog</a> <a href="Contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+     <h3>Services</h3><a href="404home11.html">Penetration Testing</a> <a href="404home11.html">Security Audits</a> <a href="404home11.html">Compliance Solutions</a> <a href="404home11.html">Incident Response</a>
+    </div>
+    <div class="footer-section">
+     <h3>Our Location</h3>
+     <div class="map-container"><iframe src="https://maps.google.com/maps?q=Chennai,+Tamil+Nadu,+India&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" allowfullscreen loading="lazy"></iframe>
+     </div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p>© 2024 SecureBank Pro. All rights reserved. | Protecting Digital Infrastructure Worldwide</p>
+   </div>
+  </footer>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+        // Header hide on scroll
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        const scrollThreshold = 100;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > scrollThreshold) {
+                if (scrollTop > lastScrollTop) {
+                    // Scrolling down
+                    header.style.transform = 'translateY(-100%)';
+                    header.style.transition = 'transform 0.3s ease';
+                } else {
+                    // Scrolling up
+                    header.style.transform = 'translateY(0)';
+                }
+            } else {
+                // At top of page
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const open = navLinks.classList.contains('active');
+                mobileMenuToggle.textContent = open ? '✕' : '☰';
+                mobileMenuToggle.classList.toggle('is-open', open);
+            });
+        }
+
+        // Mobile dropdown toggle
+        const dropdowns = document.querySelectorAll('.dropdown > a');
+        dropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    dropdown.parentElement.classList.toggle('active');
+                }
+            });
+        });
+
+        // Element SDK Configuration
+        const defaultConfig = {
+            site_title: "SecureBank Pro",
+            page_title: "Comprehensive Cybersecurity Services",
+            page_description: "Protecting your digital assets with industry-leading security solutions and expert threat management",
+            footer_text: "© 2024 SecureBank Pro. All rights reserved. | Protecting Digital Infrastructure Worldwide"
+        };
+
+        const element = {
+            defaultConfig: defaultConfig,
+            onConfigChange: async (config) => {
+                const logoSpan = document.querySelector('.logo span');
+                if (logoSpan) {
+                    logoSpan.textContent = config.site_title || defaultConfig.site_title;
+                }
+
+                const footerLogoSpan = document.querySelector('.footer-logo span');
+                if (footerLogoSpan) {
+                    footerLogoSpan.textContent = config.site_title || defaultConfig.site_title;
+                }
+
+                const pageTitle = document.querySelector('.page-hero h1');
+                if (pageTitle) {
+                    pageTitle.textContent = config.page_title || defaultConfig.page_title;
+                }
+
+                const pageDescription = document.querySelector('.page-hero p');
+                if (pageDescription) {
+                    pageDescription.textContent = config.page_description || defaultConfig.page_description;
+                }
+
+                const footerText = document.querySelector('.footer-bottom p');
+                if (footerText) {
+                    footerText.textContent = config.footer_text || defaultConfig.footer_text;
+                }
+            },
+            mapToCapabilities: (config) => ({
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["page_title", config.page_title || defaultConfig.page_title],
+                ["page_description", config.page_description || defaultConfig.page_description],
+                ["footer_text", config.footer_text || defaultConfig.footer_text]
+            ])
+        };
+
+        if (window.elementSdk) {
+            window.elementSdk.init(element);
+        }
+    </script>
+ <!-- Mobile Menu JavaScript -->
+ <script src="mobile-menu.js"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a718eec34f674f4',t:'MTc2NDU4MTM0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

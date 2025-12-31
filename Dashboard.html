@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Dashboard - SecureBank Pro</title>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100%;
+            width: 100%;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            border-bottom: 2px solid #00ff88;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+            width: 100%;
+        }
+
+        nav {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.5));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+
+        .nav-links a.active {
+            color: #00ff88;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.7rem;
+            margin-left: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(26, 31, 58, 0.95);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+            padding: 0.5rem 0;
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            padding-left: 2rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            font-size: 1.5rem;
+            padding: 0.5rem 0.8rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+            background: #00ff88;
+            color: #0a0e27;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid #00ff88;
+            background: transparent;
+            color: #00ff88;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #00ff88;
+            color: #0a0e27;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            background: rgba(26, 31, 58, 0.6);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 20px;
+            padding: 2rem 3rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-header h1 {
+            color: #00ff88;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-header p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+
+        .dashboard-time {
+            text-align: right;
+        }
+
+        .dashboard-time .time {
+            font-size: 2rem;
+            color: #00ff88;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .dashboard-time .date {
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(26, 31, 58, 0.6);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #00ff88, #00d9ff);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff88;
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-title {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            font-size: 0.9rem;
+            color: #4ade80;
+        }
+
+        .stat-change.negative {
+            color: #ff6b6b;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Dashboard Panel */
+        .dashboard-panel {
+            background: rgba(26, 31, 58, 0.6);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .panel-title {
+            color: #00ff88;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .panel-badge {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Threat Monitor */
+        .threat-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            margin-bottom: 1rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .threat-icon {
+            font-size: 2rem;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .threat-content {
+            flex: 1;
+        }
+
+        .threat-title {
+            color: #e0e0e0;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .threat-detail {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        .threat-time {
+            color: #00ff88;
+            font-size: 0.85rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* System Status */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 10px #4ade80;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .status-indicator.warning {
+            background: #fbbf24;
+            box-shadow: 0 0 10px #fbbf24;
+        }
+
+        .status-indicator.error {
+            background: #ff6b6b;
+            box-shadow: 0 0 10px #ff6b6b;
+        }
+
+        .status-name {
+            color: #e0e0e0;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .status-value {
+            color: #00ff88;
+            font-size: 0.9rem;
+        }
+
+        /* Activity Log */
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-left: 3px solid rgba(0, 255, 136, 0.3);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 1.5rem;
+            width: 10px;
+            height: 10px;
+            background: #00ff88;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .activity-time {
+            color: #b0b0b0;
+            font-size: 0.85rem;
+            min-width: 80px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            color: #e0e0e0;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .activity-detail {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        /* Security Score */
+        .security-score {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .score-circle {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+        }
+
+        .score-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .score-text {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+        }
+
+        .score-bars {
+            margin-top: 2rem;
+        }
+
+        .score-bar-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .score-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-bar-label {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .score-bar-value {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .score-bar-track {
+            height: 8px;
+            background: rgba(10, 14, 39, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00d9ff);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            padding: 1rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 12px;
+            color: #00ff88;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Threats Table */
+        .threats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .threats-table th {
+            text-align: left;
+            padding: 1rem;
+            color: #00ff88;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .threats-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            color: #e0e0e0;
+        }
+
+        .severity-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .severity-critical {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .severity-high {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid #fbbf24;
+        }
+
+        .severity-medium {
+            background: rgba(0, 217, 255, 0.2);
+            color: #00d9ff;
+            border: 1px solid #00d9ff;
+        }
+
+        .severity-low {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+        }
+
+        /* Chart Placeholder */
+        .chart-container {
+            height: 300px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 217, 255, 0.05));
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 1rem;
+            position: relative;
+        }
+
+        .traffic-chart {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .traffic-stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .stat-label {
+            display: block;
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            display: block;
+            color: #00ff88;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .chart-fallback {
+            text-align: center;
+        }
+
+        .chart-icon {
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 2px solid #00ff88;
+            margin-top: 4rem;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.4));
+        }
+
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #00ff88;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            color: #b0b0b0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .logo img {
+                height: 35px;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 1rem;
+                background: rgba(26, 31, 58, 0.95);
+                border-radius: 12px;
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            }
+
+            /* Mobile Dropdown Styles */
+            .dropdown {
+                position: static;
+            }
+            
+            .dropdown-toggle {
+                justify-content: center;
+                padding: 1rem 0;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                background: rgba(0, 255, 136, 0.05);
+                border: none;
+                border-radius: 0;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                display: none;
+                padding: 0;
+                margin-top: 0.5rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            
+            .dropdown.active .dropdown-menu {
+                display: block;
+                max-height: 200px;
+            }
+            
+            .dropdown-menu a {
+                padding: 0.6rem 2rem;
+                border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+                background: rgba(26, 31, 58, 0.8);
+            }
+            
+            .dropdown-menu a:hover {
+                padding-left: 2.5rem;
+            }
+            
+            .dropdown-arrow {
+                transition: transform 0.3s ease;
+            }
+            
+            .dropdown.active .dropdown-arrow {
+                transform: rotate(180deg);
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .dashboard-header h1 {
+                font-size: 2rem;
+            }
+
+            .dashboard-time {
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .threats-table {
+                font-size: 0.85rem;
+            }
+
+            .threats-table th,
+            .threats-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <style>
+    @media (max-width: 768px) {
+      .auth-buttons { display: flex; width: 100%; justify-content: center; margin-top: 1rem; }
+      .footer-section { text-align: center; }
+      .footer-logo { justify-content: center; }
+    }
+  </style>
+  <style>
+    .logo{display:flex;align-items:center;gap:.8rem;font-size:1.8rem;font-weight:bold;color:#00ff88;text-shadow:0 0 10px rgba(0,255,136,.5);}
+    .logo img{height:45px;width:auto;filter:drop-shadow(0 0 10px rgba(0,255,136,.5));}
+    .nav-links{display:flex;list-style:none;gap:2rem;align-items:center;}
+    .nav-links a{color:#e0e0e0;text-decoration:none;font-weight:500;transition:all .3s ease;position:relative;}
+    .nav-links a:hover{color:#00ff88;}
+    .map-container{width:100%;height:300px;border-radius:12px;overflow:hidden;border:2px solid rgba(0,255,136,.3);} 
+    .map-container iframe{width:100%;height:100%;border:none;}
+  </style>
+  <style>
+    @media (max-width: 768px) {
+      h1, h2, h3 { text-align: center; }
+      .section-title { text-align: center; }
+      .btn { display: inline-block; margin: 0.5rem auto; }
+    }
+  </style>
+  <!-- Mobile Responsive CSS -->
+  <link rel="stylesheet" href="mobile-responsive.css">
+ </head>
+ <body>
+  <header>
+   <nav>
+    <a href="index.html" class="logo">
+     <img src="images/logo.webp" alt="SecureBank Pro Logo" onerror="this.style.display='none'">
+    </a>
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+     <li class="dropdown">
+      <a href="index.html" class="dropdown-toggle">
+       Home <span class="dropdown-arrow">▼</span>
+      </a>
+      <div class="dropdown-menu">
+       <a href="home2.html">Homepage 2</a>
+      </div>
+     </li>
+     <li><a href="about.html">About</a></li>
+     <li><a href="Services.html">Services</a></li>
+     <li><a href="Projects.html">Projects</a></li>
+     <li><a href="Blog.html">Blog</a></li>
+     <li><a href="Contact.html">Contact</a></li>
+     <li><a href="Dashboard.html" class="active">Dashboard</a></li>
+   
+    <div class="auth-buttons">
+     <a href="Login.html" class="btn">Login / Sign Up</a>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+     <div>
+      <h1>Security Dashboard</h1>
+      <p>Welcome back, Admin • Real-time monitoring active</p>
+     </div>
+     <div class="dashboard-time">
+      <div class="time" id="currentTime">
+       --:--:--
+      </div>
+      <div class="date" id="currentDate">
+       Loading...
+      </div>
+     </div>
+    </div>
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+     <div class="stat-card">
+      <div class="stat-header">
+       <span class="stat-title">THREATS BLOCKED</span>
+       <span class="stat-icon">🛡️</span>
+      </div>
+      <div class="stat-value" id="threatsBlocked">
+       1,247
+      </div>
+      <div class="stat-change">
+       ↑ 12% from yesterday
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-header">
+       <span class="stat-title">ACTIVE SESSIONS</span>
+       <span class="stat-icon">👥</span>
+      </div>
+      <div class="stat-value">
+       342
+      </div>
+      <div class="stat-change">
+       ↑ 8% from last hour
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-header">
+       <span class="stat-title">SYSTEM HEALTH</span>
+       <span class="stat-icon">💚</span>
+      </div>
+      <div class="stat-value">
+       98.7%
+      </div>
+      <div class="stat-change">
+       All systems operational
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-header">
+       <span class="stat-title">VULNERABILITIES</span>
+       <span class="stat-icon">⚠️</span>
+      </div>
+      <div class="stat-value">
+       23
+      </div>
+      <div class="stat-change negative">
+       ↓ 5 resolved today
+      </div>
+     </div>
+    </div>
+    <!-- Main Grid -->
+    <div class="main-grid">
+     <!-- Threat Monitor -->
+     <div class="dashboard-panel">
+      <div class="panel-header">
+       <h2 class="panel-title">Real-Time Threat Monitor</h2>
+       <span class="panel-badge">LIVE</span>
+      </div>
+      <div id="threatFeed">
+       <div class="threat-item">
+        <div class="threat-icon">
+         🚨
+        </div>
+        <div class="threat-content">
+         <div class="threat-title">
+          Brute Force Attack Detected
+         </div>
+         <div class="threat-detail">
+          Multiple failed login attempts from IP: 192.168.1.45
+         </div>
+        </div>
+        <div class="threat-time">
+         23:45:12
+        </div>
+       </div>
+       <div class="threat-item">
+        <div class="threat-icon">
+         🔒
+        </div>
+        <div class="threat-content">
+         <div class="threat-title">
+          Malicious Payload Blocked
+         </div>
+         <div class="threat-detail">
+          Firewall blocked suspicious traffic on port 8080
+         </div>
+        </div>
+        <div class="threat-time">
+         23:43:08
+        </div>
+       </div>
+       <div class="threat-item">
+        <div class="threat-icon">
+         ⚡
+        </div>
+        <div class="threat-content">
+         <div class="threat-title">
+          DDoS Attempt Mitigated
+         </div>
+         <div class="threat-detail">
+          Traffic spike detected and neutralized (2.4M req/sec)
+         </div>
+        </div>
+        <div class="threat-time">
+         23:41:55
+        </div>
+       </div>
+       <div class="threat-item">
+        <div class="threat-icon">
+         🛡️
+        </div>
+        <div class="threat-content">
+         <div class="threat-title">
+          Phishing Email Quarantined
+         </div>
+         <div class="threat-detail">
+          Suspicious email detected and moved to quarantine
+         </div>
+        </div>
+        <div class="threat-time">
+         23:39:22
+        </div>
+       </div>
+       <div class="threat-item">
+        <div class="threat-icon">
+         🔍
+        </div>
+        <div class="threat-content">
+         <div class="threat-title">
+          Port Scan Detected
+         </div>
+         <div class="threat-detail">
+          Unauthorized port scanning activity from external source
+         </div>
+        </div>
+        <div class="threat-time">
+         23:37:14
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- System Status -->
+     <div class="dashboard-panel">
+      <div class="panel-header">
+       <h2 class="panel-title">System Status</h2>
+      </div>
+      <div class="status-grid">
+       <div class="status-item">
+        <div class="status-indicator"></div>
+        <span class="status-name">Firewall</span>
+        <span class="status-value">Active</span>
+       </div>
+       <div class="status-item">
+        <div class="status-indicator"></div>
+        <span class="status-name">IDS/IPS</span>
+        <span class="status-value">Running</span>
+       </div>
+       <div class="status-item">
+        <div class="status-indicator warning"></div>
+        <span class="status-name">Antivirus</span>
+        <span class="status-value">Update Available</span>
+       </div>
+       <div class="status-item">
+        <div class="status-indicator"></div>
+        <span class="status-name">VPN Gateway</span>
+        <span class="status-value">Connected</span>
+       </div>
+       <div class="status-item">
+        <div class="status-indicator"></div>
+        <span class="status-name">Backup System</span>
+        <span class="status-value">Operational</span>
+       </div>
+       <div class="status-item">
+        <div class="status-indicator"></div>
+        <span class="status-name">Data Loss Prevention</span>
+        <span class="status-value">Enabled</span>
+       </div>
+      </div>
+      <!-- Security Score -->
+      <div class="security-score">
+       <div class="score-circle">
+        <svg width="200" height="200">
+         <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(0, 255, 136, 0.2)" stroke-width="12" />
+         <circle cx="100" cy="100" r="90" fill="none" stroke="#00ff88" stroke-width="12" stroke-dasharray="565" stroke-dashoffset="56" stroke-linecap="round" transform="rotate(-90 100 100)" />
+        </svg>
+        <div class="score-value">
+         92
+        </div>
+       </div>
+       <div class="score-text">
+        Overall Security Score
+       </div>
+       <div class="score-bars">
+        <div class="score-bar-item">
+         <div class="score-bar-header">
+          <span class="score-bar-label">Network Security</span>
+          <span class="score-bar-value">95%</span>
+         </div>
+         <div class="score-bar-track">
+          <div class="score-bar-fill" style="width: 95%"></div>
+         </div>
+        </div>
+        <div class="score-bar-item">
+         <div class="score-bar-header">
+          <span class="score-bar-label">Data Protection</span>
+          <span class="score-bar-value">88%</span>
+         </div>
+         <div class="score-bar-track">
+          <div class="score-bar-fill" style="width: 88%"></div>
+         </div>
+        </div>
+        <div class="score-bar-item">
+         <div class="score-bar-header">
+          <span class="score-bar-label">Access Control</span>
+          <span class="score-bar-value">93%</span>
+         </div>
+         <div class="score-bar-track">
+          <div class="score-bar-fill" style="width: 93%"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="quick-actions">
+       <button class="action-btn">🔍 Run Security Scan</button>
+       <button class="action-btn">📊 Generate Report</button>
+       <button class="action-btn">⚙️ System Settings</button>
+       <button class="action-btn">🚨 Emergency Response</button>
+      </div>
+     </div>
+    </div>
+    <!-- Activity Log -->
+    <div class="dashboard-panel">
+     <div class="panel-header">
+      <h2 class="panel-title">Recent Activity Log</h2>
+     </div>
+     <div>
+      <div class="activity-item">
+       <div class="activity-time">
+        23:45:30
+       </div>
+       <div class="activity-content">
+        <div class="activity-title">
+         Security Policy Updated
+        </div>
+        <div class="activity-detail">
+         Admin updated firewall rules for production environment
+        </div>
+       </div>
+      </div>
+      <div class="activity-item">
+       <div class="activity-time">
+        23:42:15
+       </div>
+       <div class="activity-content">
+        <div class="activity-title">
+         Vulnerability Scan Completed
+        </div>
+        <div class="activity-detail">
+         Automated scan completed - 3 new vulnerabilities detected
+        </div>
+       </div>
+      </div>
+      <div class="activity-item">
+       <div class="activity-time">
+        23:38:50
+       </div>
+       <div class="activity-content">
+        <div class="activity-title">
+         User Access Granted
+        </div>
+        <div class="activity-detail">
+         New user account created: john.doe@company.com
+        </div>
+       </div>
+      </div>
+      <div class="activity-item">
+       <div class="activity-time">
+        23:35:20
+       </div>
+       <div class="activity-content">
+        <div class="activity-title">
+         SSL Certificate Renewed
+        </div>
+        <div class="activity-detail">
+         SSL certificate for *.securebankpro.com renewed successfully
+        </div>
+       </div>
+      </div>
+      <div class="activity-item">
+       <div class="activity-time">
+        23:30:05
+       </div>
+       <div class="activity-content">
+        <div class="activity-title">
+         Backup Completed
+        </div>
+        <div class="activity-detail">
+         Daily backup completed - 2.4 TB backed up to secure storage
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Active Threats Table -->
+    <div class="dashboard-panel">
+     <div class="panel-header">
+      <h2 class="panel-title">Active Threats & Alerts</h2>
+      <span class="panel-badge">6 Active</span>
+     </div>
+     <table class="threats-table">
+      <thead>
+       <tr>
+        <th>Threat Type</th>
+        <th>Source</th>
+        <th>Target</th>
+        <th>Severity</th>
+        <th>Status</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>SQL Injection Attempt</td>
+        <td>185.220.101.45</td>
+        <td>/api/users</td>
+        <td><span class="severity-badge severity-critical">Critical</span></td>
+        <td>Blocked</td>
+       </tr>
+       <tr>
+        <td>Brute Force Attack</td>
+        <td>192.168.1.45</td>
+        <td>/admin/login</td>
+        <td><span class="severity-badge severity-high">High</span></td>
+        <td>Monitoring</td>
+       </tr>
+       <tr>
+        <td>Cross-Site Scripting (XSS)</td>
+        <td>10.0.0.234</td>
+        <td>/search</td>
+        <td><span class="severity-badge severity-medium">Medium</span></td>
+        <td>Blocked</td>
+       </tr>
+       <tr>
+        <td>Malware Detection</td>
+        <td>Email Gateway</td>
+        <td>user@company.com</td>
+        <td><span class="severity-badge severity-high">High</span></td>
+        <td>Quarantined</td>
+       </tr>
+       <tr>
+        <td>Port Scan</td>
+        <td>203.0.113.87</td>
+        <td>All Ports</td>
+        <td><span class="severity-badge severity-medium">Medium</span></td>
+        <td>Analyzing</td>
+       </tr>
+       <tr>
+        <td>Unauthorized Access</td>
+        <td>172.16.0.89</td>
+        <td>/admin/settings</td>
+        <td><span class="severity-badge severity-low">Low</span></td>
+        <td>Logged</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <!-- Network Traffic Chart -->
+    <div class="dashboard-panel">
+     <div class="panel-header">
+      <h2 class="panel-title">Network Traffic Analysis</h2>
+     </div>
+     <div class="chart-container">
+      <img src="images/10.webp" alt="Network Traffic Analysis Chart" class="traffic-chart" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div class="chart-fallback" style="display: none;">
+       <div class="chart-icon">📊</div>
+       <p style="color: #b0b0b0; margin-top: 10px;">Network Traffic Analysis</p>
+      </div>
+      <div class="traffic-stats">
+       <div class="stat-item">
+        <span class="stat-label">Incoming Traffic:</span>
+        <span class="stat-value">2.4 GB/h</span>
+       </div>
+       <div class="stat-item">
+        <span class="stat-label">Outgoing Traffic:</span>
+        <span class="stat-value">1.8 GB/h</span>
+       </div>
+       <div class="stat-item">
+        <span class="stat-label">Blocked Requests:</span>
+        <span class="stat-value">127</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <footer>
+   <div class="footer-content">
+    <div class="footer-section">
+     <div class="footer-logo">
+      <img src="images/logo.webp" alt="SecureBank Pro Logo" onerror="this.style.display='none'">
+     </div>
+     <p>Leading provider of comprehensive cybersecurity solutions. Protecting businesses worldwide from cyber threats with cutting-edge technology and expert security services.</p>
+     <div class="social-media" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Facebook">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Instagram">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="404home11.html" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="LinkedIn">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="404home11.html" target="_blank" style="color: #00ff88; font-size: 1.5rem; transition: all 0.3s ease;" onmouseover="this.style.color='#e0e0e0'" onmouseout="this.style.color='#00ff88'" title="Twitter">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+      </a>
+     </div>
+    </div>
+    <div class="footer-section">
+     <h3>Quick Links</h3>
+     <a href="about.html">About Us</a>
+     <a href="Services.html">Our Services</a>
+     <a href="Projects.html">Projects</a>
+     <a href="Blog.html">Blog</a>
+    </div>
+    <div class="footer-section">
+     <h3>Services</h3>
+     <a href="404home11.html">Penetration Testing</a>
+     <a href="404home11.html">Security Audits</a>
+     <a href="404home11.html">Compliance Solutions</a>
+     <a href="404home11.html">Incident Response</a>
+    </div>
+    <div class="footer-section">
+     <h3>Our Location</h3>
+     <div class="map-container"><iframe title="Company Location Map" src="https://maps.google.com/maps?q=Chennai,+Tamil+Nadu,+India&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p>© 2024 SecureBank Pro. All rights reserved. | Protecting Digital Infrastructure Worldwide</p>
+   </div>
+  </footer>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+        // Header hide on scroll
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        const scrollThreshold = 100;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > scrollThreshold) {
+                if (scrollTop > lastScrollTop) {
+                    // Scrolling down
+                    header.style.transform = 'translateY(-100%)';
+                    header.style.transition = 'transform 0.3s ease';
+                } else {
+                    // Scrolling up
+                    header.style.transform = 'translateY(0)';
+                }
+            } else {
+                // At top of page
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const open = navLinks.classList.contains('active');
+                mobileMenuToggle.textContent = open ? '✕' : '☰';
+                mobileMenuToggle.classList.toggle('is-open', open);
+                
+                // Close all dropdowns when closing mobile menu
+                if (!open) {
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+        }
+
+        // Mobile dropdown functionality
+        const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const dropdown = toggle.parentElement;
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                if (!e.target.closest('.dropdown')) {
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            }
+        });
+
+        // Close mobile menu when clicking on dropdown links
+        document.querySelectorAll('.dropdown-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    mobileMenuToggle.textContent = '☰';
+                    mobileMenuToggle.classList.remove('is-open');
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+        });
+
+        // Update current time and date
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+            const dateString = now.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            document.getElementById('currentTime').textContent = timeString;
+            document.getElementById('currentDate').textContent = dateString;
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Simulate real-time threats counter
+        let threatsCount = 1247;
+        setInterval(() => {
+            threatsCount += Math.floor(Math.random() * 3);
+            document.getElementById('threatsBlocked').textContent = threatsCount.toLocaleString();
+        }, 5000);
+
+        // Simulate new threats appearing
+        const threatTemplates = [
+            { icon: '🚨', title: 'Suspicious Login Detected', detail: 'Unusual login pattern from unknown location' },
+            { icon: '🔒', title: 'Encrypted Traffic Analyzed', detail: 'SSL inspection completed on incoming traffic' },
+            { icon: '⚡', title: 'Rate Limit Exceeded', detail: 'API rate limit triggered for IP: 198.51.100.42' },
+            { icon: '🛡️', title: 'Malware Signature Updated', detail: 'Antivirus definitions updated successfully' },
+            { icon: '🔍', title: 'Data Exfiltration Attempt', detail: 'Unusual data transfer detected and blocked' }
+        ];
+
+        function addNewThreat() {
+            const threatFeed = document.getElementById('threatFeed');
+            const template = threatTemplates[Math.floor(Math.random() * threatTemplates.length)];
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+            
+            const threatItem = document.createElement('div');
+            threatItem.className = 'threat-item';
+            threatItem.innerHTML = `
+                <div class="threat-icon">${template.icon}</div>
+                <div class="threat-content">
+                    <div class="threat-title">${template.title}</div>
+                    <div class="threat-detail">${template.detail}</div>
+                </div>
+                <div class="threat-time">${timeString}</div>
+            `;
+            
+            threatFeed.insertBefore(threatItem, threatFeed.firstChild);
+            
+            // Keep only the last 5 threats
+            if (threatFeed.children.length > 5) {
+                threatFeed.removeChild(threatFeed.lastChild);
+            }
+        }
+
+        // Add new threat every 10 seconds
+        setInterval(addNewThreat, 10000);
+
+        // Element SDK Configuration
+        const defaultConfig = {
+            site_title: "SecureBank Pro",
+            dashboard_title: "Security Dashboard",
+            welcome_message: "Welcome back, Admin • Real-time monitoring active"
+        };
+
+        const element = {
+            defaultConfig: defaultConfig,
+            onConfigChange: async (config) => {
+                const logoSpan = document.querySelector('.logo span');
+                if (logoSpan) {
+                    logoSpan.textContent = config.site_title || defaultConfig.site_title;
+                }
+
+                const footerLogoSpan = document.querySelector('.footer-logo span');
+                if (footerLogoSpan) {
+                    footerLogoSpan.textContent = config.site_title || defaultConfig.site_title;
+                }
+
+                const dashboardTitle = document.querySelector('.dashboard-header h1');
+                if (dashboardTitle) {
+                    dashboardTitle.textContent = config.dashboard_title || defaultConfig.dashboard_title;
+                }
+
+                const welcomeMessage = document.querySelector('.dashboard-header p');
+                if (welcomeMessage) {
+                    welcomeMessage.textContent = config.welcome_message || defaultConfig.welcome_message;
+                }
+            },
+            mapToCapabilities: (config) => ({
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["dashboard_title", config.dashboard_title || defaultConfig.dashboard_title],
+                ["welcome_message", config.welcome_message || defaultConfig.welcome_message]
+            ])
+        };
+
+        if (window.elementSdk) {
+            window.elementSdk.init(element);
+        }
+    </script>
+  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a71a66c40d17e8a',t:'MTc2NDU4MjMxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+  <style>
+    @media screen and (max-width: 768px) {
+      header { min-height: 68px !important; }
+      nav { position: relative !important; min-height: 68px !important; padding: 0.75rem 1rem !important; }
+      .logo img { height: 36px !important; }
+      .mobile-menu-toggle {
+        position: absolute !important;
+        top: 50% !important;
+        right: 12px !important;
+        transform: translateY(-50%) !important;
+        width: 40px !important;
+        height: 40px !important;
+      }
+      .mobile-menu-toggle.is-open {
+        transform: translateY(-50%) rotate(90deg) !important;
+      }
+    }
+  </style>
+  <!-- Mobile Menu JavaScript -->
+  <script src="mobile-menu.js"></script>
+ </body>
+</html>
+  <style>
+    @media (max-width: 768px) {
+      .nav-links { display: none; width: 100%; flex-direction: column; gap: 0; margin-top: 1rem; background: rgba(26, 31, 58, 0.95); border-radius: 12px; padding: 1rem 0; }
+      .nav-links.active { display: flex; }
+      .nav-links li { width: 100%; text-align: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(0, 255, 136, 0.1); }
+      .nav-links li:last-child { border-bottom: none; }
+    }
+  </style>
